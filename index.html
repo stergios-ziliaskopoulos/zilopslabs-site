@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZilOps Labs - Independent Atlassian Forge &amp; B2B Software Lab</title>
+  <meta name="description" content="Independent software lab focused on Atlassian Forge Cloud apps and lightweight B2B operational tools (zero-egress, privacy-first).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230052CC'/%3E%3Cpath d='M9 10h14l-9.5 12H23' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ZilOps Labs home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0052CC"></rect>
+          <path d="M9 10h14l-9.5 12H23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>ZilOps Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#products">Products</a>
+        <a href="#upcoming">Upcoming</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <span class="hero-eyebrow">Software Studio</span>
+        <h1 id="hero-title">ZilOps Labs</h1>
+        <p class="hero-lead">
+          Independent software lab focused on Atlassian Forge Cloud apps and lightweight B2B operational tools (zero-egress, privacy-first).
+        </p>
+        <ul class="pillar-list" aria-label="Architecture principles">
+          <li>100% Forge Native</li>
+          <li>Zero-Egress Architecture</li>
+          <li>Privacy-First Operations</li>
+        </ul>
+      </section>
+
+      <section id="products" class="section" aria-labelledby="products-title">
+        <div class="section-header">
+          <h2 id="products-title" class="section-title">Products</h2>
+          <p class="section-subtitle">Purpose-built operational utilities designed to run inside your Atlassian Cloud boundary.</p>
+        </div>
+
+        <article class="product-card" aria-labelledby="product-ace-title">
+          <div class="product-top">
+            <div class="product-title-group">
+              <h3 id="product-ace-title" class="product-title">Audit Comment Exporter for Jira</h3>
+              <span class="product-platform">Jira Cloud &amp; Jira Service Management</span>
+            </div>
+            <span class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              Pending Atlassian Marketplace Review
+            </span>
+          </div>
+
+          <p class="product-summary">
+            Read-only audit export utility built natively on Atlassian Forge. Exports Jira and Jira Service Management issue comments (including internal and public visibility) directly in the browser to CSV or a flat 25-column Excel (.xlsx) workbook with no external servers and no stored customer data.
+          </p>
+
+          <ul class="spec-grid" aria-label="Product specifications">
+            <li class="spec-item">
+              <span class="spec-label">Platform</span>
+              <span class="spec-value">100% Forge Native</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-label">Program</span>
+              <span class="spec-value">Runs on Atlassian Eligible</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-label">Data Boundary</span>
+              <span class="spec-value">Zero-Egress, Zero-Storage</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-label">Export Formats</span>
+              <span class="spec-value">CSV &amp; Flat 25-Col Excel</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-label">Permission Scope</span>
+              <span class="spec-value"><code>read:jira-work</code> only</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-label">Pricing</span>
+              <span class="spec-value">Free</span>
+            </li>
+          </ul>
+
+          <div class="doc-links-bar" aria-label="Product documentation links">
+            <a class="btn-primary" href="https://stergios-ziliaskopoulos.github.io/zilops-docs/" target="_blank" rel="noopener noreferrer">Documentation</a>
+            <a class="doc-link" href="https://stergios-ziliaskopoulos.github.io/zilops-docs/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+            <a class="doc-link" href="https://stergios-ziliaskopoulos.github.io/zilops-docs/security.html" target="_blank" rel="noopener noreferrer">Security &amp; Architecture</a>
+            <a class="doc-link" href="https://stergios-ziliaskopoulos.github.io/zilops-docs/support.html" target="_blank" rel="noopener noreferrer">Support &amp; FAQ</a>
+            <a class="doc-link" href="https://stergios-ziliaskopoulos.github.io/zilops-docs/terms.html" target="_blank" rel="noopener noreferrer">Terms of Use</a>
+          </div>
+        </article>
+      </section>
+
+      <section id="upcoming" class="section" aria-labelledby="upcoming-title">
+        <div class="section-header">
+          <h2 id="upcoming-title" class="section-title">Upcoming</h2>
+        </div>
+
+        <div class="upcoming-card">
+          <span class="upcoming-label">In Exploration</span>
+          <h3>More lightweight B2B and Atlassian Cloud tools</h3>
+          <p>
+            Additional focused utilities for governance, reporting, and service operations are under evaluation. Updates will be published here once a new product is ready for release. No release dates are announced in advance.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">ZilOps Labs</p>
+          <p class="footer-note">
+            Independent software lab building zero-egress Atlassian Forge apps and pragmatic B2B operational tools.
+          </p>
+        </div>
+        <div>
+          <ul class="contact-list" aria-label="Contact addresses">
+            <li class="contact-item">
+              <span class="contact-role">Support</span>
+              <a href="mailto:support@zilopslabs.com">support@zilopslabs.com</a>
+            </li>
+            <li class="contact-item">
+              <span class="contact-role">Security</span>
+              <a href="mailto:security@zilopslabs.com">security@zilopslabs.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ZilOps Labs. All rights reserved.</span>
+        <span>Hosted as a static site with zero tracking cookies or third-party scripts.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
