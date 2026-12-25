@@ -163,6 +163,59 @@ main {
   padding: 0;
 }
 
+/* Compact work-samples hub intro (keeps Work Samples above the fold) */
+.intro {
+  padding: 40px 0 28px;
+}
+
+.intro h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.85rem, 3.6vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.026em;
+  color: var(--text-primary);
+}
+
+.intro-copy {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.intro-copy strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 14px;
+}
+
+.intro-links .text-link {
+  font-size: 14px;
+}
+
+.intro-meta {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.work-section {
+  padding: 8px 0 64px;
+  scroll-margin-top: 68px;
+}
+
+.work-card-wide {
+  margin-top: 18px;
+}
+
 /* Hero (directly on #FFFFFF canvas, zero outer card or pills) */
 .hero {
   padding: 76px 0 44px;
@@ -679,10 +732,10 @@ main {
 
 /* Compact secondary app strip */
 .compact-app-strip {
-  margin-top: 16px;
+  margin-top: 18px;
   background-color: var(--bg-elevated);
-  border-radius: var(--radius-md);
-  padding: 20px 26px;
+  border-radius: var(--radius-lg);
+  padding: 22px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -690,20 +743,39 @@ main {
   flex-wrap: wrap;
 }
 
+.compact-app-info {
+  flex: 1 1 520px;
+}
+
+.compact-app-info h2,
 .compact-app-info h3 {
-  margin: 0 0 4px;
-  font-size: 16px;
+  margin: 0 0 6px;
+  font-size: 16.5px;
   font-weight: 600;
+  line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--text-primary);
+}
+
+.compact-app-tag {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-tertiary);
 }
 
 .compact-app-info p {
   margin: 0;
   font-size: 14px;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--text-secondary);
-  max-width: 62ch;
+  max-width: 68ch;
+}
+
+.compact-app-link {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* Practical Playbooks 2-column Bento */
@@ -824,6 +896,24 @@ main {
 
   .container {
     padding: 0 20px;
+  }
+
+  .intro {
+    padding: 28px 0 20px;
+  }
+
+  .work-section {
+    padding: 4px 0 48px;
+  }
+
+  .compact-app-strip {
+    padding: 20px;
+  }
+
+  .compact-app-tag {
+    display: block;
+    margin-left: 0;
+    margin-top: 2px;
   }
 
   .hero {
