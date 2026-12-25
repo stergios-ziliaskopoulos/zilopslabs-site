@@ -204,6 +204,12 @@ main {
   margin-top: 30px;
 }
 
+.hero-location {
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  color: var(--text-tertiary);
+}
+
 /* Buttons & text links */
 .btn-primary {
   display: inline-flex;
