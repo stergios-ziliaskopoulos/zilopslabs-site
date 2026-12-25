@@ -1,30 +1,30 @@
-/* AI Support Playbooks - Apple-inspired minimalist system
-   Inherits all color, typography, header, and footer tokens from /styles.css.
-   Zero external fonts, frameworks, or CDNs. */
+/* AI Support Playbooks - Apple light Bento system (v4)
+   Strictly light mode. Inherits all palette, font, header, and footer tokens
+   from /styles.css?v=4. Zero dark mode overrides or external CDNs. */
 
 /* Page shell & reading widths */
 .doc-shell {
-  max-width: 980px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
 .doc-narrow {
-  max-width: 760px;
+  max-width: 780px;
 }
 
 .pb-main {
-  padding: 28px 0 88px;
+  padding: 28px 0 80px;
 }
 
-/* Top bar: quiet breadcrumb + Apple pill print trigger */
+/* Top bar: quiet breadcrumb + print button */
 .doc-top-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 44px;
+  margin-bottom: 40px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--border);
 }
@@ -63,7 +63,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 14px;
+  padding: 7px 15px;
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
   font-size: 13px;
@@ -85,20 +85,16 @@
   background-color: var(--bg);
 }
 
-.btn-reset:hover {
-  background-color: var(--bg-hover);
-}
-
 /* Page header */
 .doc-header {
-  margin-bottom: 52px;
+  margin-bottom: 48px;
 }
 
 .doc-header h1 {
   margin: 0 0 14px;
-  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  font-size: clamp(1.95rem, 4.1vw, 2.7rem);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.09;
   letter-spacing: -0.025em;
   color: var(--text-primary);
 }
@@ -118,7 +114,7 @@
 .doc-lead {
   margin: 0;
   max-width: 64ch;
-  font-size: clamp(1.05rem, 1.8vw, 1.18rem);
+  font-size: clamp(1.04rem, 1.8vw, 1.16rem);
   font-weight: 400;
   line-height: 1.48;
   letter-spacing: -0.012em;
@@ -126,17 +122,17 @@
 }
 
 .plain-note {
-  margin: 14px 0 0;
-  font-size: 14px;
+  margin: 12px 0 0;
+  font-size: 13.5px;
   color: var(--text-tertiary);
 }
 
 /* Sections */
 .doc-section {
-  padding-top: 52px;
-  margin-bottom: 52px;
+  padding-top: 48px;
+  margin-bottom: 48px;
   border-top: 1px solid var(--border);
-  scroll-margin-top: 64px;
+  scroll-margin-top: 68px;
 }
 
 .doc-section:first-of-type {
@@ -150,9 +146,9 @@
 
 .doc-section-header h2 {
   margin: 0 0 8px;
-  font-size: clamp(1.38rem, 2.4vw, 1.65rem);
+  font-size: clamp(1.36rem, 2.3vw, 1.62rem);
   font-weight: 600;
-  line-height: 1.18;
+  line-height: 1.16;
   letter-spacing: -0.02em;
   color: var(--text-primary);
 }
@@ -161,7 +157,7 @@
   margin: 0;
   max-width: 64ch;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.54;
   color: var(--text-secondary);
 }
 
@@ -170,7 +166,7 @@
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--border);
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 
 .playbook-item {
@@ -178,7 +174,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
-  padding: 28px 0;
+  padding: 26px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -190,7 +186,7 @@
   margin: 0 0 6px;
   font-size: 20px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.24;
   letter-spacing: -0.018em;
   color: var(--text-primary);
 }
@@ -251,8 +247,8 @@
 .cost-list {
   margin: 0;
   padding-left: 1.2rem;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 15.5px;
+  line-height: 1.58;
   color: var(--text-secondary);
 }
 
@@ -266,12 +262,12 @@
 }
 
 .callout-quote {
-  margin: 0 0 28px;
+  margin: 0 0 26px;
   padding: 2px 0 2px 18px;
   border-left: 2px solid var(--text-primary);
   font-size: 18px;
   font-weight: 500;
-  line-height: 1.48;
+  line-height: 1.46;
   letter-spacing: -0.012em;
   color: var(--text-primary);
 }
@@ -283,12 +279,12 @@ input[type="number"] {
   font-variant-numeric: tabular-nums;
 }
 
-/* Interactive TCO Estimator (macOS/iOS form surface) */
+/* Interactive Annual Cost Calculator */
 .tco-panel {
   background-color: var(--bg-elevated);
   border-radius: var(--radius-lg);
   padding: 28px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .tco-panel-top {
@@ -350,13 +346,13 @@ input[type="number"] {
   color: var(--text-tertiary);
 }
 
-/* Borderless typographic KPI strip */
+/* Borderless KPI strip */
 .tco-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px 32px;
   padding: 22px 0;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -386,7 +382,7 @@ input[type="number"] {
   color: var(--text-secondary);
 }
 
-/* Clean hairline tables (zero outer box) */
+/* Clean hairline tables (desktop & print) */
 .table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -424,7 +420,7 @@ input[type="number"] {
 
 .data-table tbody th,
 .data-table tbody td {
-  padding: 16px 14px;
+  padding: 15px 14px;
   border-bottom: 1px solid var(--border);
   color: var(--text-secondary);
   vertical-align: top;
@@ -433,11 +429,6 @@ input[type="number"] {
 .data-table tbody th {
   font-weight: 600;
   color: var(--text-primary);
-}
-
-.data-table tbody tr:last-child th,
-.data-table tbody tr:last-child td {
-  border-bottom: 1px solid var(--border);
 }
 
 .data-table th.num,
@@ -511,29 +502,48 @@ input[type="number"] {
   color: var(--text-tertiary);
 }
 
-/* Plain numbered vendor questions */
+/* Strict 2-column CSS grid for the 5 Vendor Questions (never wraps 1 word/line) */
 .question-list {
+  list-style: none;
+  padding-left: 0;
   margin: 0;
-  padding-left: 1.35rem;
   display: flex;
   flex-direction: column;
 }
 
-.question-list li {
-  padding: 18px 0 18px 6px;
+.question-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 18px 0;
   border-bottom: 1px solid var(--border);
 }
 
-.question-list li:first-child {
+.question-item:first-child {
   padding-top: 4px;
 }
 
-.question-list li:last-child {
+.question-item:last-child {
   padding-bottom: 0;
   border-bottom: none;
 }
 
-.question-list h3 {
+.q-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-tertiary);
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.q-body {
+  min-width: 0;
+}
+
+.q-body h3 {
   margin: 0 0 6px;
   font-size: 17px;
   font-weight: 600;
@@ -542,7 +552,7 @@ input[type="number"] {
   color: var(--text-primary);
 }
 
-.question-list p {
+.q-body p {
   margin: 0;
   font-size: 15px;
   line-height: 1.55;
@@ -560,11 +570,11 @@ input[type="number"] {
   font-weight: 500;
 }
 
-/* Two-column Can answer vs Must hand off */
+/* Two-column Can answer vs Must hand off (monochrome) */
 .boundary-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .boundary-card {
@@ -617,7 +627,7 @@ input[type="number"] {
   font-weight: 600;
 }
 
-/* Three-tier confidence routing */
+/* Three-tier confidence routing (monochrome hierarchy) */
 .tier-flow {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -676,7 +686,7 @@ input[type="number"] {
   font-weight: 600;
 }
 
-/* Borderless 2x2 checks grid separated by top hairlines */
+/* Borderless 2x2 checks grid */
 .controls-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -719,7 +729,7 @@ input[type="number"] {
 .ref-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .ref-card {
@@ -755,6 +765,78 @@ input[type="number"] {
   border-top: 1px solid var(--border);
   font-size: 14px;
   font-weight: 500;
+}
+
+/* Mobile stacked card view for SLA and Oversight tables (screen only, preserves A4 print tables) */
+@media screen and (max-width: 767px) {
+  .sla-table,
+  .oversight-table {
+    min-width: 0;
+    width: 100%;
+    display: block;
+  }
+
+  .sla-table thead,
+  .oversight-table thead {
+    display: none;
+  }
+
+  .sla-table tbody,
+  .oversight-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sla-table tbody tr,
+  .oversight-table tbody tr {
+    display: block;
+    background-color: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    padding: 18px 18px 14px;
+    border: none;
+  }
+
+  .sla-table tbody th,
+  .oversight-table tbody th {
+    display: block;
+    padding: 0 0 12px !important;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sla-table tbody td,
+  .oversight-table tbody td {
+    display: block;
+    padding: 0 0 10px !important;
+    border-bottom: none !important;
+    text-align: left !important;
+    white-space: normal !important;
+    font-size: 14.5px;
+    line-height: 1.48;
+    color: var(--text-secondary);
+  }
+
+  .sla-table tbody td:last-child,
+  .oversight-table tbody td:last-child {
+    padding-bottom: 0 !important;
+  }
+
+  .sla-table tbody td::before,
+  .oversight-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
 }
 
 /* Responsive */
@@ -885,11 +967,11 @@ input[type="number"] {
   .doc-section-header {
     break-inside: avoid;
     page-break-inside: avoid;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.48rem;
   }
 
   .doc-header {
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.78rem;
   }
 
   .doc-header h1 {
@@ -908,27 +990,27 @@ input[type="number"] {
   }
 
   .doc-section {
-    padding-top: 0.65rem;
-    margin-bottom: 0.65rem;
+    padding-top: 0.6rem;
+    margin-bottom: 0.6rem;
   }
 
   .doc-section-header h2 {
-    font-size: 11.6pt;
-    margin-bottom: 0.15rem;
+    font-size: 11.4pt;
+    margin-bottom: 0.14rem;
   }
 
   .doc-section-header p {
-    font-size: 8.3pt;
+    font-size: 8.2pt;
     line-height: 1.32;
   }
 
   .cost-list {
-    font-size: 8.2pt;
-    line-height: 1.34;
+    font-size: 8.1pt;
+    line-height: 1.33;
   }
 
   .cost-list li + li {
-    margin-top: 0.3rem;
+    margin-top: 0.28rem;
   }
 
   .callout-quote {
@@ -938,19 +1020,19 @@ input[type="number"] {
   }
 
   .tco-panel {
-    padding: 0.7rem 0.85rem;
-    margin-bottom: 0.55rem;
+    padding: 0.65rem 0.8rem;
+    margin-bottom: 0.5rem;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
   }
 
   .tco-panel-top {
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.42rem;
   }
 
   .tco-inputs {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
   .field input[type="number"] {
@@ -983,12 +1065,12 @@ input[type="number"] {
   .tco-summary {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 0.5rem;
-    padding: 0.5rem 0;
-    margin-bottom: 0.55rem;
+    padding: 0.48rem 0;
+    margin-bottom: 0.5rem;
   }
 
   .kpi-value {
-    font-size: 11.5pt;
+    font-size: 11.2pt;
   }
 
   .kpi-sub {
@@ -1008,9 +1090,9 @@ input[type="number"] {
     width: 100% !important;
     min-width: 0 !important;
     table-layout: fixed;
-    font-size: 8.2pt;
+    font-size: 8.1pt;
     border-collapse: collapse;
-    line-height: 1.32;
+    line-height: 1.3;
   }
 
   th,
@@ -1024,8 +1106,8 @@ input[type="number"] {
   }
 
   .sla-table {
-    font-size: 7.8pt !important;
-    line-height: 1.25 !important;
+    font-size: 7.7pt !important;
+    line-height: 1.24 !important;
   }
 
   .sla-table thead th,
@@ -1066,50 +1148,57 @@ input[type="number"] {
   .oversight-table th:nth-child(4) { width: 18%; }
 
   .model-sub {
-    font-size: 7.4pt;
+    font-size: 7.3pt;
     margin-top: 2px;
   }
 
   .formula-box {
-    margin-top: 0.55rem;
-    padding: 0.55rem 0.75rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.7rem;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
   }
 
   .formula-lines {
-    font-size: 7.3pt;
-    line-height: 1.4;
+    font-size: 7.2pt;
+    line-height: 1.38;
   }
 
   .formula-note,
   .table-note {
-    font-size: 7.6pt;
-    line-height: 1.3;
-    margin-top: 0.35rem;
+    font-size: 7.5pt;
+    line-height: 1.28;
+    margin-top: 0.32rem;
   }
 
-  .question-list li {
-    padding: 0.25rem 0 0.25rem 4px !important;
+  .question-item {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px;
+    padding: 0.25rem 0 !important;
   }
 
-  .question-list li:first-child {
+  .question-item:first-child {
     padding-top: 0 !important;
   }
 
-  .question-list li:last-child {
+  .question-item:last-child {
     padding-bottom: 0 !important;
   }
 
-  .question-list h3 {
-    font-size: 8.6pt !important;
+  .q-num {
+    font-size: 8pt;
+    padding-top: 1px;
+  }
+
+  .q-body h3 {
+    font-size: 8.5pt !important;
     margin-bottom: 0.08rem !important;
   }
 
-  .question-list p,
+  .q-body p,
   .question-pass {
-    font-size: 7.6pt !important;
-    line-height: 1.26 !important;
+    font-size: 7.5pt !important;
+    line-height: 1.25 !important;
     margin-top: 2px !important;
   }
 
@@ -1177,7 +1266,7 @@ input[type="number"] {
   .tco-panel,
   .tco-summary,
   .formula-box,
-  .question-list li,
+  .question-item,
   .boundary-card,
   .tier-card,
   .control-card,

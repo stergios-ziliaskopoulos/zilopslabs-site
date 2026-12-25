@@ -1,11 +1,14 @@
-/* ZilOps Labs - Apple-inspired achromatic design system
-   Pure #FFFFFF light / #000000 dark, zero external CDNs or frameworks. */
+/* ZilOps Labs - Apple-inspired light Bento design system (v4)
+   Strictly locked to light mode: pure #FFFFFF canvas, #F5F5F7 surfaces,
+   matte #1D1D1F black contrast, #0066CC text links only.
+   Zero external CDNs, frameworks, or dark mode overrides. */
 
 :root {
   color-scheme: light;
   --bg: #ffffff;
   --bg-elevated: #f5f5f7;
   --bg-hover: #ebebf0;
+  --surface-dark: #1d1d1f;
   --text-primary: #1d1d1f;
   --text-secondary: #515154;
   --text-tertiary: #6e6e73;
@@ -15,7 +18,8 @@
   --btn-hover: #000000;
   --accent: #0066cc;
   --accent-hover: #004c99;
-  --header-bg: rgba(255, 255, 255, 0.85);
+  --accent-on-dark: #2997ff;
+  --header-bg: rgba(255, 255, 255, 0.88);
   --focus-ring: rgba(0, 102, 204, 0.25);
   --radius-sm: 10px;
   --radius-md: 14px;
@@ -33,13 +37,14 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg);
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 17px;
-  line-height: 1.55;
+  line-height: 1.52;
   color: var(--text-primary);
   background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -76,7 +81,7 @@ code {
 }
 
 .container {
-  max-width: 980px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -96,31 +101,40 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  min-height: 52px;
+  gap: 16px;
+  min-height: 56px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   color: var(--text-primary);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.015em;
   text-decoration: none;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand:hover {
   color: var(--text-primary);
   text-decoration: none;
-  opacity: 0.78;
+  opacity: 0.82;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 22px;
 }
 
 .site-nav a {
@@ -130,6 +144,7 @@ code {
   letter-spacing: -0.01em;
   color: var(--text-secondary);
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
@@ -140,7 +155,7 @@ code {
 
 .site-nav a[aria-current="page"] {
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Main */
@@ -148,181 +163,55 @@ main {
   padding: 0;
 }
 
-/* Hero (directly on white canvas, zero pills or outer card) */
+/* Hero (directly on #FFFFFF canvas, zero outer card or pills) */
 .hero {
-  padding: 88px 0 68px;
+  padding: 76px 0 44px;
+}
+
+.hero-eyebrow {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  color: var(--text-tertiary);
 }
 
 .hero h1 {
   margin: 0 0 18px;
-  font-size: clamp(2.5rem, 5.5vw, 3.6rem);
+  max-width: 19ch;
+  font-size: clamp(2.35rem, 5.2vw, 3.45rem);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  line-height: 1.07;
+  letter-spacing: -0.028em;
   color: var(--text-primary);
 }
 
 .hero-lead {
   margin: 0;
-  max-width: 58ch;
-  font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+  max-width: 62ch;
+  font-size: clamp(1.06rem, 2vw, 1.24rem);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.48;
   letter-spacing: -0.012em;
   color: var(--text-secondary);
 }
 
-.hero-principles {
-  margin: 36px 0 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: -0.005em;
-  color: var(--text-secondary);
-}
-
-/* Sections */
-.section {
-  padding: 76px 0;
-  border-top: 1px solid var(--border);
-  scroll-margin-top: 64px;
-}
-
-.section-header {
-  margin-bottom: 32px;
-}
-
-.section-title {
-  margin: 0 0 8px;
-  font-size: clamp(1.7rem, 3vw, 2.1rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-.section-subtitle {
-  margin: 0;
-  max-width: 56ch;
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-/* Product Card (single elevated surface, borderless inner specs) */
-.product-card {
-  background-color: var(--bg-elevated);
-  border-radius: var(--radius-lg);
-  padding: 40px;
-}
-
-.product-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px 24px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-.product-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.product-title {
-  margin: 0;
-  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-.product-platform {
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.status-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding-top: 6px;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--text-tertiary);
-  flex-shrink: 0;
-}
-
-.product-summary {
-  margin: 0;
-  max-width: 68ch;
-  font-size: 16px;
-  line-height: 1.58;
-  color: var(--text-secondary);
-}
-
-/* Borderless spec strip separated by a single top hairline */
-.spec-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 32px;
-  margin: 28px 0 0;
-  padding: 28px 0 0;
-  list-style: none;
-  border-top: 1px solid var(--border);
-}
-
-.spec-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.spec-label {
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: var(--text-tertiary);
-}
-
-.spec-value {
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-}
-
-.doc-links-bar {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
+  gap: 14px 24px;
+  margin-top: 30px;
 }
 
-/* Apple-style buttons & text links */
+/* Buttons & text links */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px 18px;
+  padding: 11px 22px;
   border-radius: var(--radius-pill);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
   background-color: var(--btn-bg);
@@ -338,19 +227,24 @@ main {
   text-decoration: none;
 }
 
+.btn-primary-sm {
+  padding: 9px 18px;
+  font-size: 14px;
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 14.5px;
+  font-weight: 500;
   color: var(--accent);
   text-decoration: none;
 }
 
 .text-link::after {
   content: "\203A";
-  font-size: 1.08em;
+  font-size: 1.12em;
   line-height: 1;
   transition: transform 0.15s ease;
 }
@@ -365,57 +259,316 @@ main {
   transform: translateX(2px);
 }
 
-/* Compact Homepage Playbooks Card */
-.playbooks-home-card {
-  background-color: var(--bg-elevated);
-  border-radius: var(--radius-lg);
-  padding: 36px 40px;
+.text-link-on-dark {
+  color: var(--accent-on-dark);
 }
 
-.playbooks-home-card h3 {
-  margin: 0 0 10px;
-  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+.text-link-on-dark:hover {
+  color: #5cb3ff;
+}
+
+/* 4-column Bento stat strip (2x2 on mobile) */
+.bento-stats-section {
+  padding: 0 0 68px;
+}
+
+.bento-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-tile {
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-value {
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 13px;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+/* Sections */
+.section {
+  padding: 68px 0;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 68px;
+}
+
+.section-header {
+  margin-bottom: 28px;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 2.9vw, 2rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* 3-card What I Focus On grid */
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.focus-card {
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: 28px 26px;
+}
+
+.focus-card h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  color: var(--text-primary);
+}
+
+.focus-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.52;
+  color: var(--text-secondary);
+}
+
+/* High-contrast 2-card Built Tools Bento */
+.bento-tools {
+  display: grid;
+  grid-template-columns: 1.28fr 0.92fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.tool-card-light {
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tool-card-dark {
+  background-color: var(--surface-dark);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.tool-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.tool-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tool-title {
+  margin: 0;
+  font-size: clamp(1.28rem, 2.2vw, 1.52rem);
+  font-weight: 600;
+  line-height: 1.18;
   letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
-.playbooks-home-card p {
-  margin: 0 0 22px;
-  max-width: 64ch;
-  font-size: 16px;
-  line-height: 1.55;
+.tool-card-dark .tool-title {
+  color: #ffffff;
+}
+
+.tool-subtitle {
+  font-size: 13.5px;
   color: var(--text-secondary);
 }
 
-/* Upcoming (clean typography directly on canvas, zero dashed box) */
-.upcoming-block {
-  max-width: 64ch;
+.tool-card-dark .tool-subtitle {
+  color: #a1a1a6;
 }
 
-.upcoming-label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 12px;
+.status-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.tool-summary {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.56;
+  color: var(--text-secondary);
+}
+
+.tool-card-dark .tool-summary {
+  color: #d2d2d7;
+}
+
+/* Borderless 3-column spec strip inside Audit Comment Exporter */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 20px;
+  margin: 24px 0 0;
+  padding: 22px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.spec-label {
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.02em;
   color: var(--text-tertiary);
 }
 
-.upcoming-block h3 {
-  margin: 0 0 10px;
-  font-size: clamp(1.25rem, 2.2vw, 1.45rem);
+.spec-value {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.dark-points {
+  margin: 20px 0 0;
+  padding: 20px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #d2d2d7;
+}
+
+.dark-points li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.dark-points li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #a1a1a6;
+  flex-shrink: 0;
+  transform: translateY(-2px);
+}
+
+.doc-links-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.doc-links-bar .text-link {
+  font-size: 13.5px;
+}
+
+.dark-card-footer {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dark-card-note {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: #a1a1a6;
+}
+
+/* Practical Playbooks 2-column Bento */
+.playbooks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.playbook-home-card {
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.playbook-home-card h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.22;
   letter-spacing: -0.018em;
   color: var(--text-primary);
 }
 
-.upcoming-block p {
+.playbook-home-card p {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.54;
   color: var(--text-secondary);
 }
 
@@ -424,7 +577,7 @@ main {
   background-color: var(--bg-elevated);
   border-top: 1px solid var(--border);
   padding: 40px 0 32px;
-  scroll-margin-top: 64px;
+  scroll-margin-top: 68px;
 }
 
 .footer-grid {
@@ -444,7 +597,7 @@ main {
 
 .footer-note {
   margin: 0;
-  max-width: 44ch;
+  max-width: 46ch;
   font-size: 13px;
   line-height: 1.5;
   color: var(--text-secondary);
@@ -485,6 +638,16 @@ main {
 }
 
 /* Responsive */
+@media (max-width: 860px) {
+  .bento-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 720px) {
   body {
     font-size: 16px;
@@ -495,31 +658,44 @@ main {
   }
 
   .hero {
-    padding: 52px 0 44px;
+    padding: 48px 0 32px;
   }
 
-  .hero-principles {
-    margin-top: 28px;
-    padding-top: 16px;
-    font-size: 13.5px;
+  .bento-stats-section {
+    padding: 0 0 48px;
+  }
+
+  .bento-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-tile {
+    padding: 18px 16px;
   }
 
   .section {
-    padding: 52px 0;
+    padding: 48px 0;
   }
 
   .section-header {
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
 
-  .product-card,
-  .playbooks-home-card {
-    padding: 28px 22px;
+  .focus-card,
+  .tool-card-light,
+  .tool-card-dark,
+  .playbook-home-card {
+    padding: 24px 20px;
   }
 
   .spec-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 16px;
+  }
+
+  .playbooks-grid {
+    grid-template-columns: 1fr;
   }
 
   .footer-grid {
@@ -528,37 +704,41 @@ main {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .header-inner {
     flex-wrap: wrap;
-    row-gap: 6px;
+    row-gap: 8px;
     padding: 10px 0;
-  }
-
-  .brand {
-    flex-shrink: 0;
+    min-height: 0;
   }
 
   .site-nav {
     width: 100%;
     flex-wrap: wrap;
-    gap: 4px 16px;
+    gap: 6px 16px;
   }
 
   .site-nav a {
     font-size: 13px;
+    padding: 2px 0;
   }
 }
 
 @media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
   .spec-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
   }
 
   .doc-links-bar {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: 12px;
   }
 }

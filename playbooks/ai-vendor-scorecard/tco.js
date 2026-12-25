@@ -92,7 +92,7 @@
     setText('kpi-resolved', formatInt(annualResolved));
     setText('kpi-resolved-sub', formatInt(monthlyResolved) + ' / month at ' + resolutionPct + '% rate');
     setText('kpi-errors', formatInt(annualErrors));
-    setText('kpi-errors-sub', 'at ' + errorPct + '% high-impact error rate on resolved tickets');
+    setText('kpi-errors-sub', 'at ' + errorPct + '% high-impact error rate on resolved requests');
     setText('kpi-error-cost', formatEur(annualErrorCost));
     setText('kpi-error-cost-sub', formatEur(errorCostEur) + ' blended cost per high-impact error');
 
