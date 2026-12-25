@@ -484,6 +484,147 @@ input[type="number"] {
   min-width: 720px;
 }
 
+.bench-table {
+  min-width: 760px;
+}
+
+.cat-table {
+  min-width: 680px;
+}
+
+/* Headline findings grid (benchmark page) */
+.findings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.finding-card {
+  padding: 22px 24px;
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.finding-metric {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.finding-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.014em;
+  color: var(--text-primary);
+}
+
+.finding-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Observed failure comparison cards */
+.failure-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.failure-card {
+  padding: 24px 26px;
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+}
+
+.failure-meta {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.failure-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.failure-prompt {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background-color: var(--bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--text-primary);
+}
+
+.failure-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.failure-col h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.failure-col.is-fixed h4 {
+  color: var(--text-primary);
+}
+
+.failure-col p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.failure-note {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-tertiary);
+}
+
+/* Reproducible artifact links */
+.data-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 500;
+}
+
 /* Formula box */
 .formula-box {
   margin-top: 24px;
@@ -789,11 +930,13 @@ input[type="number"] {
   font-weight: 500;
 }
 
-/* Mobile stacked card view for TCO, SLA, and Oversight tables (screen only, preserves A4 print tables) */
+/* Mobile stacked card view for TCO, SLA, Oversight, Benchmark, and Category tables (screen only, preserves A4 print tables) */
 @media screen and (max-width: 767px) {
   .tco-table,
   .sla-table,
-  .oversight-table {
+  .oversight-table,
+  .bench-table,
+  .cat-table {
     min-width: 0;
     width: 100%;
     display: block;
@@ -801,13 +944,17 @@ input[type="number"] {
 
   .tco-table thead,
   .sla-table thead,
-  .oversight-table thead {
+  .oversight-table thead,
+  .bench-table thead,
+  .cat-table thead {
     display: none;
   }
 
   .tco-table tbody,
   .sla-table tbody,
-  .oversight-table tbody {
+  .oversight-table tbody,
+  .bench-table tbody,
+  .cat-table tbody {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -815,7 +962,9 @@ input[type="number"] {
 
   .tco-table tbody tr,
   .sla-table tbody tr,
-  .oversight-table tbody tr {
+  .oversight-table tbody tr,
+  .bench-table tbody tr,
+  .cat-table tbody tr {
     display: block;
     background-color: var(--bg-elevated);
     border-radius: var(--radius-md);
@@ -825,7 +974,9 @@ input[type="number"] {
 
   .tco-table tbody th,
   .sla-table tbody th,
-  .oversight-table tbody th {
+  .oversight-table tbody th,
+  .bench-table tbody th,
+  .cat-table tbody th {
     display: block;
     padding: 0 0 12px !important;
     margin-bottom: 12px;
@@ -838,7 +989,9 @@ input[type="number"] {
 
   .tco-table tbody td,
   .sla-table tbody td,
-  .oversight-table tbody td {
+  .oversight-table tbody td,
+  .bench-table tbody td,
+  .cat-table tbody td {
     display: block;
     padding: 0 0 10px !important;
     border-bottom: none !important;
@@ -851,13 +1004,17 @@ input[type="number"] {
 
   .tco-table tbody td:last-child,
   .sla-table tbody td:last-child,
-  .oversight-table tbody td:last-child {
+  .oversight-table tbody td:last-child,
+  .bench-table tbody td:last-child,
+  .cat-table tbody td:last-child {
     padding-bottom: 0 !important;
   }
 
   .tco-table tbody td::before,
   .sla-table tbody td::before,
-  .oversight-table tbody td::before {
+  .oversight-table tbody td::before,
+  .bench-table tbody td::before,
+  .cat-table tbody td::before {
     content: attr(data-label);
     display: block;
     margin-bottom: 2px;
@@ -913,7 +1070,9 @@ input[type="number"] {
   .boundary-grid,
   .controls-grid,
   .ref-grid,
-  .tco-summary {
+  .tco-summary,
+  .findings-grid,
+  .failure-compare {
     grid-template-columns: 1fr;
   }
 
@@ -1135,7 +1294,9 @@ input[type="number"] {
   .data-table,
   .tco-table,
   .sla-table,
-  .oversight-table {
+  .oversight-table,
+  .bench-table,
+  .cat-table {
     width: 100% !important;
     min-width: 0 !important;
     table-layout: fixed;
@@ -1154,14 +1315,22 @@ input[type="number"] {
     padding: 4px 6px;
   }
 
-  .sla-table {
-    font-size: 7.7pt !important;
+  .sla-table,
+  .bench-table,
+  .cat-table {
+    font-size: 7.6pt !important;
     line-height: 1.24 !important;
   }
 
   .sla-table thead th,
   .sla-table tbody th,
-  .sla-table tbody td {
+  .sla-table tbody td,
+  .bench-table thead th,
+  .bench-table tbody th,
+  .bench-table tbody td,
+  .cat-table thead th,
+  .cat-table tbody th,
+  .cat-table tbody td {
     padding: 3px 5px !important;
   }
 
@@ -1195,6 +1364,114 @@ input[type="number"] {
   .oversight-table th:nth-child(2) { width: 27%; }
   .oversight-table th:nth-child(3) { width: 37%; }
   .oversight-table th:nth-child(4) { width: 18%; }
+
+  .bench-table th:nth-child(1) { width: 31%; }
+  .bench-table th:nth-child(2) { width: 23%; }
+  .bench-table th:nth-child(3) { width: 23%; }
+  .bench-table th:nth-child(4) { width: 23%; }
+
+  .cat-table th:nth-child(1) { width: 24%; }
+  .cat-table th:nth-child(2) { width: 14%; }
+  .cat-table th:nth-child(3) { width: 14%; }
+  .cat-table th:nth-child(4) { width: 14%; }
+  .cat-table th:nth-child(5) { width: 34%; }
+
+  .findings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.45rem;
+  }
+
+  .finding-card {
+    padding: 0.5rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .finding-metric {
+    font-size: 11pt;
+  }
+
+  .finding-card h3 {
+    font-size: 8.4pt;
+  }
+
+  .finding-card p {
+    font-size: 7.5pt;
+    line-height: 1.26;
+  }
+
+  .failure-stack {
+    gap: 0.45rem;
+  }
+
+  .failure-card {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .failure-meta {
+    font-size: 6.8pt;
+    margin-bottom: 2px;
+  }
+
+  .failure-card h3 {
+    font-size: 8.8pt;
+    margin-bottom: 0.2rem;
+  }
+
+  .failure-prompt {
+    font-size: 7.6pt;
+    line-height: 1.26;
+    padding: 0.3rem 0.45rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .failure-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem;
+    padding-top: 0.32rem;
+  }
+
+  .failure-col h4 {
+    font-size: 6.8pt;
+    margin-bottom: 2px;
+  }
+
+  .failure-col p {
+    font-size: 7.5pt;
+    line-height: 1.26;
+  }
+
+  .failure-note {
+    font-size: 7.2pt;
+    margin-top: 0.3rem;
+    padding-top: 0.24rem;
+  }
+
+  .data-links {
+    margin-top: 0.4rem;
+    padding-top: 0.3rem;
+    font-size: 7.5pt;
+    gap: 0.2rem 0.8rem;
+  }
+
+  .print-keep-together {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tco-table,
+  .oversight-table,
+  .bench-table,
+  .cat-table {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 
   .model-sub {
     font-size: 7.3pt;
@@ -1304,12 +1581,6 @@ input[type="number"] {
     font-size: 7.8pt;
   }
 
-  .tco-table,
-  .oversight-table {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
   tr,
   .callout-quote,
   .tco-panel,
@@ -1319,7 +1590,9 @@ input[type="number"] {
   .boundary-card,
   .tier-card,
   .control-card,
-  .ref-card {
+  .ref-card,
+  .finding-card,
+  .failure-card {
     break-inside: avoid;
     page-break-inside: avoid;
   }

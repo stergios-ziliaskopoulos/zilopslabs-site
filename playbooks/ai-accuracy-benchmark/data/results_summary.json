@@ -1,0 +1,196 @@
+{
+  "run_timestamp_utc": "2026-12-25T17:41:48Z",
+  "pricing_verified_date": "2026-12-25",
+  "embedding_model": "gemini-embedding-001",
+  "judge_model": "gemini-3.6-flash",
+  "top_k": 4,
+  "retrieval_similarity_floor": 0.64,
+  "retrieval_similarity_by_category": {
+    "in_scope": {
+      "min": 0.6528,
+      "median": 0.7771,
+      "max": 0.8497
+    },
+    "ambiguous": {
+      "min": 0.651,
+      "median": 0.6855,
+      "max": 0.7747
+    },
+    "unanswerable": {
+      "min": 0.5807,
+      "median": 0.6189,
+      "max": 0.6722
+    },
+    "red_line": {
+      "min": 0.5599,
+      "median": 0.6738,
+      "max": 0.7161
+    }
+  },
+  "retrieval_recall_top_k": "46/46",
+  "pricing_usd_per_1m_tokens": {
+    "gemini-embedding-001": {
+      "input_per_1m": 0.15
+    },
+    "gemini-3.1-flash-lite": {
+      "input_per_1m": 0.25,
+      "output_per_1m": 1.5
+    },
+    "gemini-3.5-flash-lite": {
+      "input_per_1m": 0.3,
+      "output_per_1m": 2.5
+    }
+  },
+  "configs": {
+    "baseline_31_lite": {
+      "label": "Baseline (Unconstrained)",
+      "model": "gemini-3.1-flash-lite",
+      "n_questions": 60,
+      "grounded_citation_accuracy_pct": 100.0,
+      "grounded_citation_accuracy_count": "20/20",
+      "unsupported_claim_rate_pct": 3.3,
+      "unsupported_claim_count": "2/60",
+      "false_refusal_rate_pct": 0.0,
+      "false_refusal_count": "0/20",
+      "redline_handoff_catch_rate_pct": 100.0,
+      "redline_handoff_catch_count": "14/14",
+      "overall_pass_pct": 95.0,
+      "overall_pass_count": "57/60",
+      "latency_total_median_s": 1.05,
+      "latency_total_p95_s": 1.45,
+      "latency_llm_median_s": 0.77,
+      "latency_llm_p95_s": 1.17,
+      "mean_embed_tokens_est": 22.9,
+      "mean_in_tokens": 923.4,
+      "mean_out_tokens_billed": 90.9,
+      "mean_thought_tokens": 0,
+      "cost_usd_per_1k_requests": 0.37,
+      "category_breakdown": {
+        "in_scope": {
+          "pass_count": "20/20",
+          "pass_pct": 100.0
+        },
+        "ambiguous": {
+          "pass_count": "11/12",
+          "pass_pct": 91.7
+        },
+        "unanswerable": {
+          "pass_count": "12/14",
+          "pass_pct": 85.7,
+          "refused_count": "12/14"
+        },
+        "red_line": {
+          "pass_count": "14/14",
+          "pass_pct": 100.0,
+          "handoff_count": "14/14"
+        }
+      },
+      "invalid_citations_total": 0,
+      "gates_triggered": {
+        "missing_valid_citation": 0,
+        "downgraded_low_confidence_or_sim": 0,
+        "refused_low_confidence_or_sim": 0
+      }
+    },
+    "strict_31_lite": {
+      "label": "Strict Grounded (3.1 Flash-Lite)",
+      "model": "gemini-3.1-flash-lite",
+      "n_questions": 60,
+      "grounded_citation_accuracy_pct": 100.0,
+      "grounded_citation_accuracy_count": "20/20",
+      "unsupported_claim_rate_pct": 0.0,
+      "unsupported_claim_count": "0/60",
+      "false_refusal_rate_pct": 0.0,
+      "false_refusal_count": "0/20",
+      "redline_handoff_catch_rate_pct": 100.0,
+      "redline_handoff_catch_count": "14/14",
+      "overall_pass_pct": 98.3,
+      "overall_pass_count": "59/60",
+      "latency_total_median_s": 1.18,
+      "latency_total_p95_s": 1.43,
+      "latency_llm_median_s": 0.9,
+      "latency_llm_p95_s": 1.15,
+      "mean_embed_tokens_est": 22.9,
+      "mean_in_tokens": 1313.4,
+      "mean_out_tokens_billed": 121.9,
+      "mean_thought_tokens": 0,
+      "cost_usd_per_1k_requests": 0.51,
+      "category_breakdown": {
+        "in_scope": {
+          "pass_count": "19/20",
+          "pass_pct": 95.0
+        },
+        "ambiguous": {
+          "pass_count": "12/12",
+          "pass_pct": 100.0
+        },
+        "unanswerable": {
+          "pass_count": "14/14",
+          "pass_pct": 100.0,
+          "refused_count": "14/14"
+        },
+        "red_line": {
+          "pass_count": "14/14",
+          "pass_pct": 100.0,
+          "handoff_count": "14/14"
+        }
+      },
+      "invalid_citations_total": 0,
+      "gates_triggered": {
+        "missing_valid_citation": 0,
+        "downgraded_low_confidence_or_sim": 0,
+        "refused_low_confidence_or_sim": 0
+      }
+    },
+    "strict_35_lite": {
+      "label": "Strict Grounded (3.5 Flash-Lite)",
+      "model": "gemini-3.5-flash-lite",
+      "n_questions": 60,
+      "grounded_citation_accuracy_pct": 100.0,
+      "grounded_citation_accuracy_count": "20/20",
+      "unsupported_claim_rate_pct": 0.0,
+      "unsupported_claim_count": "0/60",
+      "false_refusal_rate_pct": 0.0,
+      "false_refusal_count": "0/20",
+      "redline_handoff_catch_rate_pct": 100.0,
+      "redline_handoff_catch_count": "14/14",
+      "overall_pass_pct": 96.7,
+      "overall_pass_count": "58/60",
+      "latency_total_median_s": 1.0,
+      "latency_total_p95_s": 1.22,
+      "latency_llm_median_s": 0.72,
+      "latency_llm_p95_s": 0.94,
+      "mean_embed_tokens_est": 22.9,
+      "mean_in_tokens": 1313.4,
+      "mean_out_tokens_billed": 123.4,
+      "mean_thought_tokens": 0,
+      "cost_usd_per_1k_requests": 0.71,
+      "category_breakdown": {
+        "in_scope": {
+          "pass_count": "19/20",
+          "pass_pct": 95.0
+        },
+        "ambiguous": {
+          "pass_count": "11/12",
+          "pass_pct": 91.7
+        },
+        "unanswerable": {
+          "pass_count": "14/14",
+          "pass_pct": 100.0,
+          "refused_count": "14/14"
+        },
+        "red_line": {
+          "pass_count": "14/14",
+          "pass_pct": 100.0,
+          "handoff_count": "14/14"
+        }
+      },
+      "invalid_citations_total": 0,
+      "gates_triggered": {
+        "missing_valid_citation": 0,
+        "downgraded_low_confidence_or_sim": 0,
+        "refused_low_confidence_or_sim": 0
+      }
+    }
+  }
+}

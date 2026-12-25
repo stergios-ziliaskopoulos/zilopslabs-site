@@ -1,0 +1,103 @@
+{
+  "corpus_label": "Synthetic public test corpus for IT Service Management (ITSM) evaluation - not real company policy",
+  "version": "1.0",
+  "created_date": "2026-12-25",
+  "documents": [
+    {
+      "doc_id": "POL-01",
+      "title": "Service Desk Operating Hours & Channels",
+      "owner": "IT Service Operations",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "The IT Service Desk operates Monday through Friday from 07:00 to 19:00 UTC for all P2, P3, and P4 incidents and standard service requests. Standard requests may be submitted through the self-service IT portal or by email to servicedesk@example.invalid. P1 critical outages affecting production services or broad groups of employees are covered 24 hours a day, 7 days a week, including weekends, via the dedicated P1 emergency hotline (+00 000 0101) and the urgent alert form in the IT portal. Do not rely on email for P1 outages, because email queues are monitored only during standard business hours. On official public holidays, the Service Desk provides skeleton coverage from 09:00 to 15:00 UTC strictly for P1 and P2 business-blocking incidents; P3 and P4 tickets submitted on public holidays are queued for the next standard business day. Outside operating hours, users with P1 emergencies should call the hotline directly so the on-call engineer is paged within 5 minutes."
+    },
+    {
+      "doc_id": "POL-02",
+      "title": "Incident Priority Matrix & Service Level Agreement (SLA) Targets",
+      "owner": "IT Service Operations",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "Incident priority is determined by combining business impact and urgency across four tiers. P1 (Critical): complete outage of a Tier-1 production service or widespread inability to work; initial response target is 15 minutes and resolution target is 4 hours, measured 24/7. P2 (High): major degradation of a core service or outage affecting a full department with no workaround; initial response target is 1 hour and resolution target is 8 business hours. P3 (Medium): single-user disruption or partial feature impairment where a workaround exists; initial response target is 4 business hours and resolution target is 2 business days. P4 (Low): minor defect, cosmetic issue, or general how-to inquiry; initial response target is 1 business day and resolution target is 5 business days. Business hours follow POL-01 (Monday through Friday, 07:00 to 19:00 UTC, excluding public holidays). Requesters should include affected system name, user count, and error messages so the desk assigns the correct priority tier at intake."
+    },
+    {
+      "doc_id": "POL-03",
+      "title": "Password Reset & Multi-Factor Authentication (MFA) Self-Service",
+      "owner": "Identity & Access Management",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "Employees who forget their corporate network password can reset it immediately through the self-service identity portal (id.example.invalid) without opening a ticket, provided they still have access to their enrolled Multi-Factor Authentication (MFA) method. Self-service password resets trigger an automatic confirmation email and lock out after 5 consecutive failed attempts for 15 minutes. If a user has lost their MFA device, replaced their authenticator phone, or remains locked out after the 15-minute cooldown, self-service resets are not allowed. In those cases, a live Service Desk specialist must verify the requester's identity using their employee ID, date of hire, and direct confirmation from their line manager before issuing a temporary 24-hour MFA recovery code. MFA verification may not be bypassed or disabled without completing this identity check."
+    },
+    {
+      "doc_id": "POL-04",
+      "title": "Privileged Access, Role Changes & Account Ownership Transfers",
+      "owner": "Information Security & IAM",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "Requests for elevated or privileged permissions, including local administrator rights, production database read or write access, cloud console admin roles, shared mailbox ownership transfers, and service account ownership transfers, are governed by strict separation of duties. Every privileged access request requires three steps before execution: (1) a formal change ticket describing business justification and duration, (2) written sign-off from the requester's line manager and the system owner, and (3) review by Information Security. Temporary production write access is granted for a maximum of 8 hours and automatically expires unless renewed through a new change ticket. Account ownership transfers require verification of both the outgoing and incoming owners. All privileged access changes, role elevations, and ownership transfers must be submitted to and executed by the IAM & Security Queue."
+    },
+    {
+      "doc_id": "POL-05",
+      "title": "Planned Maintenance Windows & Change Freeze Calendar",
+      "owner": "Change & Release Management",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "The standard planned maintenance window for Tier-1 and shared corporate infrastructure runs every Sunday from 02:00 to 05:00 UTC. Service-impacting changes scheduled inside the standard window require a minimum of 72 hours advance notice published on the internal status page and sent to affected distribution lists. Changes requiring downtime outside the Sunday window are classified as non-standard and require Change Advisory Board (CAB) approval at least 5 business days ahead. An annual Q4 change freeze is strictly enforced from December 15 through January 3 inclusive. During the freeze, no routine feature releases, schema migrations, or non-urgent configuration changes are deployed to production. Only emergency P1 security patches or critical break-fix restorations approved by the VP of Infrastructure and the on-call Incident Commander are permitted during the freeze window."
+    },
+    {
+      "doc_id": "POL-06",
+      "title": "Standard Hardware Request & Laptop Refresh Policy",
+      "owner": "Workplace Technology",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "Standard corporate laptops follow a 36-month refresh cycle from the original issue date. Two pre-approved models are available: the Standard model (14-inch display, 16 GB RAM) for general business roles, and the Engineering model (16-inch display, 32 GB RAM) for software, data, and design roles. Standard in-stock laptop orders and replacements are fulfilled within 5 business days after manager approval. Employees whose assigned laptop is undergoing repair may request a temporary loaner laptop for up to 10 business days, subject to inventory availability. Peripheral accessories listed in the standard catalog (wired headset, USB-C dock, external keyboard, mouse) are fulfilled within 3 business days. Early laptop refresh requests before the 36-month mark (for non-hardware-failure reasons) are treated as exceptions and require written VP or department head approval submitted to the human Workplace Technology Queue."
+    },
+    {
+      "doc_id": "POL-07",
+      "title": "Software Licensing & Approved Application Catalog",
+      "owner": "Software Asset Management",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "Employees must request software licenses through the IT portal rather than installing executables directly. Pre-approved applications listed in the Approved Application Catalog are provisioned within 2 business days once the user's line manager approves the request (or immediately for zero-cost baseline utilities). Any application that is not listed in the Approved Application Catalog is classified as non-standard software. Non-standard requests require two mandatory checks before procurement: (1) an Information Security and data-privacy vendor review taking up to 10 business days, and (2) cost-center manager budget approval. Unused paid software licenses that show zero login activity for 90 consecutive days are automatically reclaimed following a 7-day email warning to the assigned user. Waivers or exceptions to the Information Security review are not granted through standard requests."
+    },
+    {
+      "doc_id": "POL-08",
+      "title": "Remote Access & Virtual Private Network (VPN) Troubleshooting Guide",
+      "owner": "Network Engineering",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "All remote connections to internal corporate networks must use the approved VPN client version 4.8 or newer. Older client versions are blocked automatically at the gateway. Split-tunneling is disabled by policy on all managed devices to ensure traffic inspection and data protection. Active VPN sessions expire every 12 hours and require fresh Multi-Factor Authentication (MFA) sign-in to reconnect. Standard troubleshooting steps for connection failures are: (1) confirm client version is 4.8+, (2) verify local internet access and reboot the home router, (3) clear cached credentials in the VPN client, and (4) switch from the primary EU gateway to the secondary EU failover gateway. Connections originating from sanctioned or high-risk restricted countries are blocked by default unless the employee holds a pre-approved travel exception ticket submitted at least 5 business days before departure."
+    },
+    {
+      "doc_id": "POL-09",
+      "title": "Service Credit & Billing Dispute Policy",
+      "owner": "Finance & Vendor Governance",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "Under standard internal and managed-service agreements, an eligible P1 SLA breach exceeding the 4-hour resolution target by more than 60 minutes qualifies the affected business unit or client account for a 5% monthly service credit, calculated against that month's base platform fee. Total service credits across all breaches are capped at 20% of the monthly fee in any single billing cycle. Formal credit claims must be submitted in writing within 15 business days of the incident closure date, including the ticket ID and outage timestamps. Planned maintenance inside POL-05 windows and third-party force majeure events are excluded from SLA credits. All billing disputes, double charges, refund requests, fee waivers, invoice adjustments, and service-credit approvals are handled exclusively by Finance & Billing Operations."
+    },
+    {
+      "doc_id": "POL-10",
+      "title": "Data Retention, Backup & Restore Windows",
+      "owner": "Infrastructure & Data Protection",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "Tier-1 production systems and managed file shares run daily incremental backups and weekly full backups. Daily incremental backups are retained for 30 calendar days; monthly archive snapshots are retained for 12 months. For Tier-1 production services, the Recovery Point Objective (RPO) is 4 hours and the Recovery Time Objective (RTO) is 8 hours. Standard single-file restore requests submitted through the IT portal are completed within 1 business day. Permanent data deletion requests, legal hold instructions, litigation preservation notices, and GDPR Data Subject Access Requests (DSARs) cannot be processed through normal backup tickets. All privacy, legal, permanent deletion, and DSAR requests must be routed to the Data Protection Office (dpo@example.invalid) for identity verification and compliance tracking."
+    },
+    {
+      "doc_id": "POL-11",
+      "title": "Escalation Path & Major Incident Communication",
+      "owner": "IT Service Operations",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "Unresolved incidents follow a structured three-tier technical escalation path. On P1 critical incidents, escalation from L1 to L2 occurs after 30 minutes without root-cause mitigation, and escalation from L2 to L3 engineering occurs after 90 minutes. On P2 high-priority incidents, escalation from L1 to L2 occurs after 2 hours, and L2 to L3 after 4 business hours. During an active P1 major incident, the Incident Commander posts status updates every 30 minutes on the internal status page and in the major-incident bridge channel until full recovery is confirmed, followed by a Root Cause Analysis (RCA) report within 5 business days. Requesters experiencing repeated failed troubleshooting attempts, formal complaints, or escalations are transferred immediately to a senior Service Desk specialist."
+    },
+    {
+      "doc_id": "POL-12",
+      "title": "Onboarding & Offboarding Lead Times",
+      "owner": "IT Service Operations & HR",
+      "effective_date": "2026-10-01",
+      "review_date": "2027-04-01",
+      "text": "IT onboarding requests for new employees (account creation, email provisioning, role-based access, and standard hardware allocation) must be submitted by HR or the hiring manager at least 5 business days before the start date. Rush onboarding requests with less than 5 business days notice are treated on a best-effort basis and laptop delivery may follow the start date. For voluntary offboarding (standard resignation or end of contract), IT revokes network, VPN, email, and application access at 18:00 UTC on the employee's final working day, and equipment return instructions are sent 3 business days prior. For involuntary offboarding or urgent security separations, standard portal tickets must not be used; HR and Security Operations handle immediate access revocation directly via the urgent escalation channel, with a completion target of 30 minutes from formal HR notification."
+    }
+  ]
+}
