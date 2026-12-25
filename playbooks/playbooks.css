@@ -767,8 +767,9 @@ input[type="number"] {
   font-weight: 500;
 }
 
-/* Mobile stacked card view for SLA and Oversight tables (screen only, preserves A4 print tables) */
+/* Mobile stacked card view for TCO, SLA, and Oversight tables (screen only, preserves A4 print tables) */
 @media screen and (max-width: 767px) {
+  .tco-table,
   .sla-table,
   .oversight-table {
     min-width: 0;
@@ -776,11 +777,13 @@ input[type="number"] {
     display: block;
   }
 
+  .tco-table thead,
   .sla-table thead,
   .oversight-table thead {
     display: none;
   }
 
+  .tco-table tbody,
   .sla-table tbody,
   .oversight-table tbody {
     display: flex;
@@ -788,6 +791,7 @@ input[type="number"] {
     gap: 12px;
   }
 
+  .tco-table tbody tr,
   .sla-table tbody tr,
   .oversight-table tbody tr {
     display: block;
@@ -797,6 +801,7 @@ input[type="number"] {
     border: none;
   }
 
+  .tco-table tbody th,
   .sla-table tbody th,
   .oversight-table tbody th {
     display: block;
@@ -809,6 +814,7 @@ input[type="number"] {
     border-bottom: 1px solid var(--border);
   }
 
+  .tco-table tbody td,
   .sla-table tbody td,
   .oversight-table tbody td {
     display: block;
@@ -821,11 +827,13 @@ input[type="number"] {
     color: var(--text-secondary);
   }
 
+  .tco-table tbody td:last-child,
   .sla-table tbody td:last-child,
   .oversight-table tbody td:last-child {
     padding-bottom: 0 !important;
   }
 
+  .tco-table tbody td::before,
   .sla-table tbody td::before,
   .oversight-table tbody td::before {
     content: attr(data-label);

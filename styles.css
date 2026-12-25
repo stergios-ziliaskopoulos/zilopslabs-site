@@ -178,7 +178,7 @@ main {
 
 .hero h1 {
   margin: 0 0 18px;
-  max-width: 19ch;
+  max-width: 24ch;
   font-size: clamp(2.35rem, 5.2vw, 3.45rem);
   font-weight: 600;
   line-height: 1.07;
@@ -291,12 +291,13 @@ main {
 }
 
 .stat-value {
-  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-size: clamp(1.2rem, 2.05vw, 1.55rem);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .stat-label {
@@ -516,15 +517,22 @@ main {
 
 .doc-links-bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 18px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
   margin-top: auto;
   padding-top: 24px;
   border-top: 1px solid var(--border);
 }
 
-.doc-links-bar .text-link {
+.doc-secondary-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.doc-secondary-links .text-link {
   font-size: 13.5px;
 }
 
@@ -736,9 +744,15 @@ main {
     gap: 14px;
   }
 
-  .doc-links-bar {
+  .doc-secondary-links {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 390px) {
+  .stat-value {
+    font-size: 1.15rem;
   }
 }

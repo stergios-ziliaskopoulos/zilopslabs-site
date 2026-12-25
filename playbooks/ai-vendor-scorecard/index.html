@@ -7,8 +7,8 @@
   <title>Annual Cost Calculator &amp; SLA Terms - ZilOps Labs</title>
   <meta name="description" content="Year-1 Total Cost of Ownership (TCO) calculator comparing AI service desk pricing models, plus 6 Service Level Agreement (SLA) terms and 5 vendor checks.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D1D1F'/%3E%3Cpath d='M9 10h14l-9.5 12H23' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="stylesheet" href="/playbooks/playbooks.css?v=4">
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/playbooks/playbooks.css?v=5">
 </head>
 <body>
   <header class="site-header">
@@ -21,7 +21,7 @@
         <span>ZilOps Labs</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="/playbooks/ai-vendor-scorecard/" aria-current="page">Annual Cost Calculator</a>
+        <a href="/playbooks/ai-vendor-scorecard/" aria-current="page">Cost Calculator</a>
         <a href="/playbooks/ai-support-risk-checklist/">Safety Rules</a>
         <a href="/#tools">Built Tools</a>
         <a href="/playbooks/">Playbooks</a>
@@ -145,36 +145,36 @@
                   Flat-Rate Platform
                   <span class="model-sub">250 EUR/mo base (3,000 EUR/yr) + 3,600 EUR/yr setup &amp; KB upkeep allowance</span>
                 </th>
-                <td class="num">
+                <td data-label="Platform / usage / upkeep" class="num">
                   <span id="flat-platform" class="strong">6,600 EUR</span>
                   <span id="flat-detail" class="model-sub">3,000 EUR base + 3,600 EUR upkeep</span>
                 </td>
-                <td class="num" id="flat-error">17,550 EUR</td>
-                <td class="num strong" id="flat-total">24,150 EUR</td>
+                <td data-label="Annual error cost" class="num" id="flat-error">17,550 EUR</td>
+                <td data-label="Year-1 total cost" class="num strong" id="flat-total">24,150 EUR</td>
               </tr>
               <tr>
                 <th scope="row">
                   Per-Resolution Vendor
                   <span class="model-sub">150 EUR/mo base seats + 0.99 EUR/resolution + 3,600 EUR/yr KB upkeep allowance</span>
                 </th>
-                <td class="num">
+                <td data-label="Platform / usage / upkeep" class="num">
                   <span id="perres-platform" class="strong">28,566 EUR</span>
                   <span id="perres-detail" class="model-sub">1,800 EUR seats + 23,166 EUR usage + 3,600 EUR upkeep</span>
                 </td>
-                <td class="num" id="perres-error">17,550 EUR</td>
-                <td class="num strong" id="perres-total">46,116 EUR</td>
+                <td data-label="Annual error cost" class="num" id="perres-error">17,550 EUR</td>
+                <td data-label="Year-1 total cost" class="num strong" id="perres-total">46,116 EUR</td>
               </tr>
               <tr>
                 <th scope="row">
                   Hybrid Credit-Based Model
                   <span class="model-sub">400 EUR/mo base (incl. 1,000 resolutions/mo) + 0.45 EUR overage + 3,600 EUR/yr KB upkeep</span>
                 </th>
-                <td class="num">
+                <td data-label="Platform / usage / upkeep" class="num">
                   <span id="hybrid-platform" class="strong">13,530 EUR</span>
                   <span id="hybrid-detail" class="model-sub">4,800 EUR base + 5,130 EUR overage + 3,600 EUR upkeep</span>
                 </td>
-                <td class="num" id="hybrid-error">17,550 EUR</td>
-                <td class="num strong" id="hybrid-total">31,080 EUR</td>
+                <td data-label="Annual error cost" class="num" id="hybrid-error">17,550 EUR</td>
+                <td data-label="Year-1 total cost" class="num strong" id="hybrid-total">31,080 EUR</td>
               </tr>
             </tbody>
           </table>
