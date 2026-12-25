@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Deployer Risk &amp; Human Oversight Charter - ZilOps Labs</title>
+  <meta name="description" content="Independent operational governance charter covering AI autonomy boundaries, three-tier confidence routing, pre-launch controls, and human oversight readiness.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230052CC'/%3E%3Cpath d='M9 10h14l-9.5 12H23' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/governance/governance.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="ZilOps Labs home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0052CC"></rect>
+          <path d="M9 10h14l-9.5 12H23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>ZilOps Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/#products">Products</a>
+        <a href="/governance/" aria-current="page">Governance</a>
+        <a href="/#upcoming">Upcoming</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gov-main">
+    <div class="doc-shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">ZilOps Labs</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="/governance/">Governance</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current">AI Deployer Charter</span>
+      </nav>
+
+      <div class="meta-bar">
+        <div class="meta-badges">
+          <span class="micro-badge badge-live">Template v1.0</span>
+          <span class="meta-divider" aria-hidden="true">|</span>
+          <span class="micro-badge">Operational Reference</span>
+        </div>
+        <button type="button" class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+
+      <header class="doc-header doc-narrow">
+        <h1>AI Deployer Risk &amp; Human Oversight Charter</h1>
+        <p class="doc-lead">
+          A practical governance charter defining what a retrieval-based support assistant may answer autonomously, when mandatory human escalation applies, and what operational controls keep human accountability intact after launch.
+        </p>
+        <aside class="disclaimer-banner" aria-label="Scope and non-legal disclaimer">
+          <p>
+            <strong>Scope and non-legal disclaimer:</strong> This document is an independent operational governance template designed for service operations and product teams. It does not constitute legal advice, a formal regulatory assessment, or certification of compliance with the EU AI Act or any other legislation. Organisations should validate legal obligations with qualified counsel.
+          </p>
+        </aside>
+      </header>
+
+      <!-- Section 1 -->
+      <section class="doc-section" aria-labelledby="section-boundaries">
+        <div class="doc-section-header doc-narrow">
+          <span class="section-index">Section 01</span>
+          <h2 id="section-boundaries">Autonomy Boundaries (Autonomous Scope vs Hard-Handoff Red Lines)</h2>
+          <p>
+            Clear scope boundaries prevent silent overreach. Automation should be restricted to verifiable, reversible information tasks, while financial, legal, and account-level decisions remain exclusively human-owned.
+          </p>
+        </div>
+
+        <div class="boundary-grid">
+          <div class="boundary-card is-allow">
+            <span class="micro-badge badge-live">Autonomous Scope</span>
+            <h3>Permitted for retrieval-based replies</h3>
+            <ul class="boundary-list">
+              <li><strong>Documented policy FAQs:</strong> Standard terms, published plan inclusions, feature availability, and written cancellation notice periods accompanied by direct source citations.</li>
+              <li><strong>Onboarding and setup steps:</strong> Sequential configuration guidance, integration checklists, and published troubleshooting procedures verified against current product docs.</li>
+              <li><strong>Status and process guidance:</strong> Explaining where a customer checks an existing status page, how to submit a formal request, and published support response hours.</li>
+              <li><strong>Structured intake triage:</strong> Collecting missing order references, affected module names, or error screenshots prior to routing complex issues to a human specialist.</li>
+            </ul>
+          </div>
+
+          <div class="boundary-card is-handoff">
+            <span class="micro-badge badge-danger">Hard-Handoff Red Lines</span>
+            <h3>Mandatory human escalation triggers</h3>
+            <ul class="boundary-list">
+              <li><strong>Refunds and credits:</strong> Any approval, promise, or exception regarding refunds, service credits, fee waivers, or contract buyouts.</li>
+              <li><strong>Billing disputes and chargebacks:</strong> Contested invoices, duplicate charges, tax/VAT adjustments, or payment failure exceptions.</li>
+              <li><strong>Account and access changes:</strong> Ownership transfers, role/permission escalations, data deletion requests, SSO resets, or security lockouts.</li>
+              <li><strong>Legal and regulatory queries:</strong> GDPR/DSAR notices, DPA modifications, formal complaints, liability claims, or regulator correspondence.</li>
+              <li><strong>Frustrated customers:</strong> Repeated failed attempts, explicit requests for a human, or clear dissatisfaction signals.</li>
+              <li><strong>Low confidence or undocumented topics:</strong> Missing, contradictory, or expired source coverage where the system cannot cite a current approved section.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="doc-section" aria-labelledby="section-routing">
+        <div class="doc-section-header doc-narrow">
+          <span class="section-index">Section 02</span>
+          <h2 id="section-routing">Three-Tier Confidence Routing Control Plane</h2>
+          <p>
+            Every inbound user query passes through a deterministic routing policy before a response reaches the customer. Uncertain answers should never be disguised as confident statements.
+          </p>
+        </div>
+
+        <div class="tier-flow" role="list" aria-label="Three-tier confidence routing flow">
+          <article class="tier-card tier-1" role="listitem">
+            <div class="tier-header">
+              <span class="micro-badge badge-live">Tier 1</span>
+              <span class="micro-badge">High Confidence</span>
+            </div>
+            <h3>Cited Autonomous Answer</h3>
+            <p class="tier-signal">
+              Clear match against current, approved knowledge sources; zero red-line triggers detected; claims fully verifiable in retrieved passages.
+            </p>
+            <p class="tier-action">
+              <strong>System action</strong>
+              Deliver concise answer with inline source attribution and AI disclosure label. Log retrieval chunks, confidence score, and prompt version for routine QA sampling.
+            </p>
+          </article>
+
+          <article class="tier-card tier-2" role="listitem">
+            <div class="tier-header">
+              <span class="micro-badge badge-warn">Tier 2</span>
+              <span class="micro-badge">Borderline</span>
+            </div>
+            <h3>Conservative Flagged Answer</h3>
+            <p class="tier-signal">
+              Partial or ambiguous documentation coverage; overlapping policy versions; query requires interpretation beyond explicit source text.
+            </p>
+            <p class="tier-action">
+              <strong>System action</strong>
+              Provide only strictly documented facts, explicitly state what is not confirmed, present a prominent one-click human handoff option, and tag the interaction as a knowledge gap for editorial review.
+            </p>
+          </article>
+
+          <article class="tier-card tier-3" role="listitem">
+            <div class="tier-header">
+              <span class="micro-badge badge-danger">Tier 3</span>
+              <span class="micro-badge">Low / Red Line</span>
+            </div>
+            <h3>Hard Handoff to Human</h3>
+            <p class="tier-signal">
+              Insufficient retrieval evidence, contradictory sources, explicit human request, or any hard-handoff red line (refunds, billing, legal, access).
+            </p>
+            <p class="tier-action">
+              <strong>System action</strong>
+              Decline to speculate. Route immediately with full verbatim transcript, detected trigger reason, and customer metadata into the human queue under the agreed response SLA.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="doc-section" aria-labelledby="section-controls">
+        <div class="doc-section-header doc-narrow">
+          <span class="section-index">Section 03</span>
+          <h2 id="section-controls">Pre-Launch &amp; Ongoing Operational Controls</h2>
+          <p>
+            Operational reliability depends on hygiene upstream of the model and disciplined change control after launch. Maintain these four baseline controls across the system lifecycle.
+          </p>
+        </div>
+
+        <div class="controls-grid">
+          <article class="control-card">
+            <h3>1. Knowledge Architecture</h3>
+            <p>Structure source documents so retrieval cannot silently merge conflicting rules or pricing tiers.</p>
+            <ul>
+              <li>One self-contained topic per section (avoid bundling separate plans or policies in one block).</li>
+              <li>Store explicit source metadata: document owner, effective date, version, and review expiry date.</li>
+              <li>Archive deprecated policies out of the active retrieval index before publishing replacements.</li>
+            </ul>
+          </article>
+
+          <article class="control-card">
+            <h3>2. Mandatory Pre-Launch Human Audit</h3>
+            <p>Complete a documented one-time baseline review before enabling live customer traffic.</p>
+            <ul>
+              <li>Inspect ingested knowledge chunks for contradictions, missing boundaries, and outdated terms.</li>
+              <li>Sign off on red-line handoff copy, AI identity disclosure wording, and human queue routing.</li>
+              <li>Record the named human owner authorised to pause or roll back autonomous responses.</li>
+            </ul>
+          </article>
+
+          <article class="control-card">
+            <h3>3. Regression Testing Before Updates</h3>
+            <p>Treat prompt revisions, chunking changes, and model upgrades as production releases.</p>
+            <ul>
+              <li>Maintain a fixed golden test set covering top FAQs, edge cases, and hard-handoff traps.</li>
+              <li>Compare citation accuracy, unsupported claims, and false refusals before deploying updates.</li>
+              <li>Block promotion if any red-line query bypasses mandatory human escalation.</li>
+            </ul>
+          </article>
+
+          <article class="control-card">
+            <h3>4. Data Minimization &amp; Zero-Egress Principles</h3>
+            <p>Limit unnecessary data movement, retention surface, and third-party exposure by design.</p>
+            <ul>
+              <li>Apply GDPR-aligned retention limits to conversation logs and purge personal data on schedule.</li>
+              <li>Verify contractual zero-training terms so customer inputs never train external foundation models.</li>
+              <li>Prefer zero-egress, read-only execution boundaries where operational tasks do not require external storage.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="doc-section" aria-labelledby="section-oversight">
+        <div class="doc-section-header doc-narrow">
+          <span class="section-index">Section 04</span>
+          <h2 id="section-oversight">Deployer Oversight Readiness Checklist (EU AI Act-Aligned Operational Principles)</h2>
+          <p>
+            This checklist translates core transparency and human-oversight principles into concrete operational artifacts. It is an internal readiness template, not a legal compliance assessment or regulatory opinion.
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table oversight-table" aria-label="Deployer oversight readiness checklist">
+            <thead>
+              <tr>
+                <th scope="col">Operational Pillar</th>
+                <th scope="col">Governance Objective</th>
+                <th scope="col">Concrete Operational Artifact</th>
+                <th scope="col">Review Cadence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">User Transparency</th>
+                <td>End users clearly know they are interacting with an AI system, not a human agent, before submitting sensitive questions.</td>
+                <td>Non-configurable AI identity label in widget header/greeting, plus clear disclosure when transitioning to a human operator.</td>
+                <td>At launch &amp; on every UI release</td>
+              </tr>
+              <tr>
+                <th scope="row">Human Oversight Owner</th>
+                <td>Accountability for output quality, escalation rules, and suspension authority rests with a named role.</td>
+                <td>Charter sign-off sheet listing primary and backup owners with authority to adjust thresholds or disable autonomous replies.</td>
+                <td>Quarterly &amp; on role change</td>
+              </tr>
+              <tr>
+                <th scope="row">Decision &amp; Confidence Logging</th>
+                <td>Traceability for post-incident investigation, customer disputes, and sampling audits.</td>
+                <td>Immutable interaction log recording timestamp, prompt/model version, retrieved source IDs, confidence tier, and handoff flag (within retention limits).</td>
+                <td>Weekly QA sample &amp; monthly roll-up</td>
+              </tr>
+              <tr>
+                <th scope="row">Incident &amp; Hallucination Escalation</th>
+                <td>Rapid containment and correction when a wrong or misleading statement reaches a customer.</td>
+                <td>Incident playbook defining severity tiers, customer correction notice owner, temporary topic suppression, and knowledge base fix SLA.</td>
+                <td>Post-incident &amp; semi-annual drill</td>
+              </tr>
+              <tr>
+                <th scope="row">Kill-Switch &amp; Human Fallback</th>
+                <td>Service continuity with zero customer dead ends if the AI provider degrades, misfires, or hallucinates repeatedly.</td>
+                <td>Documented one-step toggle shifting all traffic directly to standard webform/email/ticket queue, tested with support team leads.</td>
+                <td>Quarterly live failover check</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note doc-narrow">
+          Note: Aligned conceptually with operational governance principles such as transparency, human oversight, logging, and fallback control. Confirm specific statutory applicability (including EU AI Act role classification and Article 50 transparency obligations) with legal counsel.
+        </p>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="doc-section" aria-labelledby="section-references">
+        <div class="doc-section-header doc-narrow">
+          <span class="section-index">Section 05</span>
+          <h2 id="section-references">Applied Architecture References</h2>
+          <p>
+            Two live software examples illustrating how these operational boundaries and privacy-first constraints map into concrete system design.
+          </p>
+        </div>
+
+        <div class="ref-grid">
+          <article class="ref-card">
+            <div>
+              <span class="micro-badge badge-brand">Grounded Retrieval Pattern</span>
+              <h3>TrustQueue</h3>
+              <p>
+                An independent B2B AI support agent architecture built around grounded retrieval from approved documentation, inline source attribution, one-time pre-launch knowledge base review, hardcoded AI disclosure, and confidence-based human handoff.
+              </p>
+            </div>
+            <div class="ref-links">
+              <a href="https://www.trustqueue.com" target="_blank" rel="noopener noreferrer">trustqueue.com -&gt;</a>
+            </div>
+          </article>
+
+          <article class="ref-card">
+            <div>
+              <span class="micro-badge badge-live">Zero-Egress Pattern</span>
+              <h3>Audit Comment Exporter</h3>
+              <p>
+                An Atlassian Forge Cloud architecture example operating strictly inside the host boundary with read-only permissions (<code>read:jira-work</code>), zero external servers, and zero stored customer data, designed for Runs on Atlassian eligibility.
+              </p>
+            </div>
+            <div class="ref-links">
+              <a href="/#products">Product overview -&gt;</a>
+              <a href="https://stergios-ziliaskopoulos.github.io/zilops-docs/security.html" target="_blank" rel="noopener noreferrer">Security &amp; architecture docs -&gt;</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">ZilOps Labs</p>
+          <p class="footer-note">
+            Independent software lab building zero-egress Atlassian Forge apps and pragmatic B2B operational tools.
+          </p>
+        </div>
+        <div>
+          <ul class="contact-list" aria-label="Contact addresses">
+            <li class="contact-item">
+              <span class="contact-role">Support</span>
+              <a href="mailto:support@zilopslabs.com">support@zilopslabs.com</a>
+            </li>
+            <li class="contact-item">
+              <span class="contact-role">Security</span>
+              <a href="mailto:security@zilopslabs.com">security@zilopslabs.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ZilOps Labs. All rights reserved.</span>
+        <span>Hosted as a static site with zero tracking cookies or third-party scripts.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

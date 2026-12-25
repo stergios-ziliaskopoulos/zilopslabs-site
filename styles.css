@@ -166,6 +166,12 @@ code {
   text-decoration: none;
 }
 
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  background-color: var(--surface-subtle);
+  font-weight: 600;
+}
+
 /* Main */
 main {
   padding: 3rem 0 3.5rem;
@@ -413,6 +419,63 @@ main {
   text-decoration: none;
 }
 
+/* Compact Homepage Governance Card */
+.gov-home-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.gov-home-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.gov-home-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brand);
+  background-color: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+}
+
+.gov-home-card h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.gov-home-card p {
+  margin: 0 0 1.15rem;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  max-width: 72ch;
+}
+
+.gov-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
 /* Upcoming Placeholder */
 .upcoming-card {
   background-color: var(--surface);
@@ -536,12 +599,26 @@ main {
   }
 }
 
+@media (max-width: 600px) {
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+    padding: 0.6rem 0;
+  }
+
+  .site-nav {
+    flex-wrap: wrap;
+    gap: 0.15rem;
+  }
+}
+
 @media (max-width: 480px) {
   .spec-grid {
     grid-template-columns: 1fr;
   }
 
-  .doc-links-bar {
+  .doc-links-bar,
+  .gov-home-actions {
     flex-direction: column;
     align-items: stretch;
   }
@@ -549,5 +626,9 @@ main {
   .btn-primary,
   .doc-link {
     justify-content: center;
+  }
+
+  .gov-home-card {
+    padding: 1.25rem;
   }
 }
