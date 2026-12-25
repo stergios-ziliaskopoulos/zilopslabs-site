@@ -372,7 +372,7 @@ main {
 /* High-contrast 2-card Built Tools Bento */
 .bento-tools {
   display: grid;
-  grid-template-columns: 1.28fr 0.92fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
 }
@@ -526,7 +526,7 @@ main {
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  margin-top: auto;
+  margin-top: 28px;
   padding-top: 24px;
   border-top: 1px solid var(--border);
 }
@@ -542,6 +542,12 @@ main {
   font-size: 13.5px;
 }
 
+.card-footer-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+}
+
 .dark-card-footer {
   padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -551,6 +557,35 @@ main {
   margin: 0 0 12px;
   font-size: 12.5px;
   color: #a1a1a6;
+}
+
+/* Compact secondary app strip */
+.compact-app-strip {
+  margin-top: 16px;
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 20px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+}
+
+.compact-app-info h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.compact-app-info p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+  max-width: 62ch;
 }
 
 /* Practical Playbooks 2-column Bento */
