@@ -127,6 +127,28 @@
   color: var(--text-tertiary);
 }
 
+.who-box {
+  margin-top: 24px;
+  padding: 18px 22px;
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-md);
+}
+
+.who-box strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.who-box p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.52;
+  color: var(--text-secondary);
+}
+
 /* Sections */
 .doc-section {
   padding-top: 48px;
@@ -995,6 +1017,25 @@ input[type="number"] {
   .plain-note {
     font-size: 7.9pt;
     margin-top: 0.35rem;
+  }
+
+  .who-box {
+    margin-top: 0.45rem;
+    padding: 0.42rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .who-box strong {
+    font-size: 8.2pt;
+    margin-bottom: 2px;
+  }
+
+  .who-box p {
+    font-size: 7.8pt;
+    line-height: 1.3;
   }
 
   .doc-section {
