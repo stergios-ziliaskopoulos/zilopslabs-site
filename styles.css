@@ -1,6 +1,6 @@
-/* ZilOps Labs - Apple-inspired light Bento design system (v4)
+/* ZilOps Labs - Apple-inspired light Bento design system (v11)
    Strictly locked to light mode: pure #FFFFFF canvas, #F5F5F7 surfaces,
-   matte #1D1D1F black contrast, #0066CC text links only.
+   pure monochrome matte #1D1D1F black buttons and links.
    Zero external CDNs, frameworks, or dark mode overrides. */
 
 :root {
@@ -16,11 +16,11 @@
   --border-strong: rgba(0, 0, 0, 0.16);
   --btn-bg: #1d1d1f;
   --btn-hover: #000000;
-  --accent: #0066cc;
-  --accent-hover: #004c99;
-  --accent-on-dark: #2997ff;
+  --accent: #1d1d1f;
+  --accent-hover: #000000;
+  --accent-on-dark: #ffffff;
   --header-bg: rgba(255, 255, 255, 0.88);
-  --focus-ring: rgba(0, 102, 204, 0.25);
+  --focus-ring: rgba(29, 29, 31, 0.16);
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 18px;
@@ -54,14 +54,15 @@ body {
 
 a {
   color: var(--accent);
-  text-decoration: none;
-  transition: color 0.15s ease;
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 29, 31, 0.30);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 a:hover {
   color: var(--accent-hover);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-color: var(--accent-hover);
 }
 
 a:focus-visible,
@@ -194,8 +195,8 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 20px;
-  margin-top: 14px;
+  gap: 10px 10px;
+  margin-top: 18px;
 }
 
 .intro-links .text-link {
@@ -203,6 +204,7 @@ main {
 }
 
 .intro-meta {
+  margin-left: 6px;
   font-size: 13px;
   color: var(--text-tertiary);
 }
@@ -305,6 +307,40 @@ main {
 .btn-primary-sm {
   padding: 9px 18px;
   font-size: 14px;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  background-color: #ffffff;
+  color: var(--text-primary);
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--btn-bg);
+  color: #ffffff;
+  border-color: var(--btn-bg);
+  text-decoration: none;
+}
+
+.btn-secondary-on-white {
+  background-color: var(--bg-elevated);
+  border-color: rgba(0, 0, 0, 0.10);
+}
+
+.btn-secondary-on-white:hover {
+  background-color: var(--btn-bg);
+  color: #ffffff;
+  border-color: var(--btn-bg);
 }
 
 .text-link {
@@ -537,7 +573,7 @@ main {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
+  gap: 10px 12px;
 }
 
 /* High-contrast 2-card Built Tools Bento */
