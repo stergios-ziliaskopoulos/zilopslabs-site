@@ -593,11 +593,11 @@ input[type="number"] {
 }
 
 .boundary-card.is-allow h3::before {
-  background-color: var(--signal-ok);
+  background-color: var(--text-tertiary);
 }
 
 .boundary-card.is-handoff h3::before {
-  background-color: var(--signal-danger);
+  background-color: var(--text-primary);
 }
 
 .boundary-list {
@@ -635,15 +635,15 @@ input[type="number"] {
 }
 
 .tier-card.tier-1 {
-  border-top-color: var(--signal-ok);
+  border-top-color: var(--border-strong);
 }
 
 .tier-card.tier-2 {
-  border-top-color: var(--signal-warn);
+  border-top-color: var(--text-tertiary);
 }
 
 .tier-card.tier-3 {
-  border-top-color: var(--signal-danger);
+  border-top-color: var(--text-primary);
 }
 
 .tier-card h3 {
@@ -833,11 +833,10 @@ input[type="number"] {
     --text-tertiary: #4b5563;
     --border: #cbd5e1;
     --border-strong: #94a3b8;
+    --btn-bg: #111827;
+    --btn-hover: #000000;
     --accent: #111827;
     --accent-hover: #111827;
-    --signal-ok: #1f7a34;
-    --signal-warn: #9c4a00;
-    --signal-danger: #a82720;
   }
 
   body {

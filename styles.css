@@ -2,48 +2,27 @@
    Pure #FFFFFF light / #000000 dark, zero external CDNs or frameworks. */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #ffffff;
   --bg-elevated: #f5f5f7;
-  --bg-hover: #ececf0;
+  --bg-hover: #ebebf0;
   --text-primary: #1d1d1f;
-  --text-secondary: #6e6e73;
-  --text-tertiary: #86868b;
+  --text-secondary: #515154;
+  --text-tertiary: #6e6e73;
   --border: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.16);
-  --accent: #0071e3;
-  --accent-hover: #0077ed;
-  --header-bg: rgba(255, 255, 255, 0.78);
-  --focus-ring: rgba(0, 113, 227, 0.28);
-  --signal-ok: #248a3d;
-  --signal-warn: #b25000;
-  --signal-danger: #c9342b;
+  --btn-bg: #1d1d1f;
+  --btn-hover: #000000;
+  --accent: #0066cc;
+  --accent-hover: #004c99;
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --focus-ring: rgba(0, 102, 204, 0.25);
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 18px;
   --radius-pill: 980px;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --bg-elevated: #161617;
-    --bg-hover: #1d1d1f;
-    --text-primary: #f5f5f7;
-    --text-secondary: #a1a1a6;
-    --text-tertiary: #6e6e73;
-    --border: rgba(255, 255, 255, 0.1);
-    --border-strong: rgba(255, 255, 255, 0.18);
-    --accent: #2997ff;
-    --accent-hover: #47a6ff;
-    --header-bg: rgba(0, 0, 0, 0.78);
-    --focus-ring: rgba(41, 151, 255, 0.35);
-    --signal-ok: #30d158;
-    --signal-warn: #ff9f0a;
-    --signal-danger: #ff453a;
-  }
 }
 
 *,
@@ -169,18 +148,9 @@ main {
   padding: 0;
 }
 
-/* Hero (directly on canvas, zero nested box) */
+/* Hero (directly on white canvas, zero pills or outer card) */
 .hero {
   padding: 88px 0 68px;
-}
-
-.hero-eyebrow {
-  display: block;
-  margin-bottom: 12px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--text-tertiary);
 }
 
 .hero h1 {
@@ -202,21 +172,15 @@ main {
   color: var(--text-secondary);
 }
 
-.pillar-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 32px;
-  margin: 44px 0 0;
-  padding: 24px 0 0;
-  list-style: none;
+.hero-principles {
+  margin: 36px 0 0;
+  padding-top: 20px;
   border-top: 1px solid var(--border);
-}
-
-.pillar-list li {
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color: var(--text-secondary);
 }
 
 /* Sections */
@@ -361,7 +325,7 @@ main {
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  background-color: var(--accent);
+  background-color: var(--btn-bg);
   color: #ffffff;
   border: none;
   text-decoration: none;
@@ -369,7 +333,7 @@ main {
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
+  background-color: var(--btn-hover);
   color: #ffffff;
   text-decoration: none;
 }
@@ -534,11 +498,10 @@ main {
     padding: 52px 0 44px;
   }
 
-  .pillar-list {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-top: 32px;
-    padding-top: 20px;
+  .hero-principles {
+    margin-top: 28px;
+    padding-top: 16px;
+    font-size: 13.5px;
   }
 
   .section {
@@ -568,13 +531,22 @@ main {
 @media (max-width: 600px) {
   .header-inner {
     flex-wrap: wrap;
-    row-gap: 4px;
+    row-gap: 6px;
     padding: 10px 0;
   }
 
+  .brand {
+    flex-shrink: 0;
+  }
+
   .site-nav {
+    width: 100%;
     flex-wrap: wrap;
     gap: 4px 16px;
+  }
+
+  .site-nav a {
+    font-size: 13px;
   }
 }
 
