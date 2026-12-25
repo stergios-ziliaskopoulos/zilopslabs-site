@@ -419,60 +419,36 @@ main {
   text-decoration: none;
 }
 
-/* Compact Homepage Governance Card */
-.gov-home-card {
+/* Compact Homepage Playbooks Card */
+.playbooks-home-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.5rem 1.75rem;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 
-.gov-home-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.65rem;
-}
-
-.gov-home-eyebrow {
-  display: inline-block;
-  margin-bottom: 0.45rem;
-  padding: 0.16rem 0.55rem;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--brand);
-  background-color: var(--brand-soft);
-  border: 1px solid var(--brand-border);
-}
-
-.gov-home-card h3 {
-  margin: 0;
-  font-size: 1.18rem;
+.playbooks-home-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.16rem;
   line-height: 1.3;
   letter-spacing: -0.015em;
   color: var(--ink);
 }
 
-.gov-home-card p {
-  margin: 0 0 1.15rem;
+.playbooks-home-card p {
+  margin: 0 0 1.1rem;
   font-size: 0.95rem;
   color: var(--ink-secondary);
   max-width: 72ch;
 }
 
-.gov-home-actions {
+.playbooks-home-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem 0.75rem;
-  padding-top: 1rem;
+  padding-top: 0.95rem;
   border-top: 1px solid var(--border);
 }
 
@@ -618,7 +594,7 @@ main {
   }
 
   .doc-links-bar,
-  .gov-home-actions {
+  .playbooks-home-actions {
     flex-direction: column;
     align-items: stretch;
   }
@@ -628,7 +604,7 @@ main {
     justify-content: center;
   }
 
-  .gov-home-card {
+  .playbooks-home-card {
     padding: 1.25rem;
   }
 }

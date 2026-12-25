@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Support Cost &amp; SLA Scorecard - ZilOps Labs</title>
+  <meta name="description" content="Year-1 AI support cost estimator comparing flat-rate, per-resolution, and hybrid pricing, plus 6 SLA and service-credit terms and 5 vendor proof questions.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230052CC'/%3E%3Cpath d='M9 10h14l-9.5 12H23' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/playbooks/playbooks.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="ZilOps Labs home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0052CC"></rect>
+          <path d="M9 10h14l-9.5 12H23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>ZilOps Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/#products">Products</a>
+        <a href="/playbooks/" aria-current="page">Playbooks</a>
+        <a href="/#upcoming">Upcoming</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pb-main">
+    <div class="doc-shell">
+      <div class="doc-top-bar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">ZilOps Labs</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="/playbooks/">Playbooks</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="breadcrumb-current">AI Support Cost &amp; SLA Scorecard</span>
+        </nav>
+        <button type="button" class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+
+      <header class="doc-header doc-narrow">
+        <h1>AI Support Cost &amp; SLA Scorecard</h1>
+        <p class="doc-lead">
+          A practical sheet for comparing Year-1 AI support pricing, writing measurable SLA terms, and checking vendor claims before you sign.
+        </p>
+        <p class="plain-note">
+          Independent operational notes, not legal advice. Defaults below are illustrative starting points you should replace with your own numbers.
+        </p>
+      </header>
+
+      <!-- Section 1 -->
+      <section class="doc-section doc-narrow" aria-labelledby="section-hidden-costs">
+        <div class="doc-section-header">
+          <h2 id="section-hidden-costs">Where Year-1 AI support costs actually go</h2>
+          <p>
+            License pricing is usually the smallest part of the real bill. Four costs show up after signature:
+          </p>
+        </div>
+
+        <ul class="cost-list">
+          <li><strong>Knowledge base cleanup and upkeep (60-75% of the work):</strong> Removing old policy pages, fixing contradictions, splitting mixed topics apart, and keeping articles up to date every month.</li>
+          <li><strong>Volume spikes:</strong> Service outages, billing runs, or product launches can double ticket volume overnight and push usage-based contracts into higher overage tiers.</li>
+          <li><strong>Integration and routing setup:</strong> Connecting your helpdesk, preserving full chat transcripts on escalation, enforcing login boundaries, and setting up weekly QA checks.</li>
+          <li><strong>Cost of wrong answers:</strong> One invented refund promise or wrong pricing statement turns into refunds you did not owe, agent rework, and upset customers.</li>
+        </ul>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="doc-section" aria-labelledby="section-tco">
+        <div class="doc-section-header doc-narrow">
+          <h2 id="section-tco">Year-1 cost estimator</h2>
+          <p>
+            Put in your monthly volume and error assumptions to compare total Year-1 cost across three common pricing models. All outputs are estimates for planning, not vendor quotes.
+          </p>
+        </div>
+
+        <div class="tco-panel">
+          <div class="tco-panel-top">
+            <span class="tco-panel-title">Assumptions (illustrative defaults)</span>
+            <button type="button" id="tco-reset" class="btn-reset">Reset defaults</button>
+          </div>
+
+          <div class="tco-inputs">
+            <div class="field">
+              <label for="in-volume">Monthly support conversations</label>
+              <input type="number" id="in-volume" value="3000" min="0" max="1000000" step="100" inputmode="numeric">
+              <span class="field-hint">Total customer conversations per month.</span>
+            </div>
+
+            <div class="field">
+              <label for="in-resolution">AI autonomous resolution rate (%)</label>
+              <input type="number" id="in-resolution" value="65" min="0" max="100" step="1" inputmode="decimal">
+              <span class="field-hint">Share closed without a human reply (check how the vendor counts this).</span>
+            </div>
+
+            <div class="field">
+              <label for="in-error-rate">High-impact wrong-answer rate (%)</label>
+              <input type="number" id="in-error-rate" value="1.5" min="0" max="100" step="0.1" inputmode="decimal">
+              <span class="field-hint">Subset of resolved tickets causing real cost (e.g. billing, refunds, policy errors; ~30% sensitive tickets x 5% error rate).</span>
+            </div>
+
+            <div class="field">
+              <label for="in-error-cost">Blended cost per high-impact error (EUR)</label>
+              <input type="number" id="in-error-cost" value="50" min="0" max="10000" step="5" inputmode="decimal">
+              <span class="field-hint">Refunds, credits, agent rework, and escalation time.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tco-summary" aria-label="Annual estimates">
+          <div class="kpi-card">
+            <span class="kpi-label">Annual AI-resolved tickets</span>
+            <span id="kpi-resolved" class="kpi-value">23,400</span>
+            <span id="kpi-resolved-sub" class="kpi-sub">1,950 / month at 65% rate</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Est. high-impact errors / yr</span>
+            <span id="kpi-errors" class="kpi-value">351</span>
+            <span id="kpi-errors-sub" class="kpi-sub">at 1.5% high-impact error rate on resolved tickets</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Annual error cost</span>
+            <span id="kpi-error-cost" class="kpi-value">17,550 EUR</span>
+            <span id="kpi-error-cost-sub" class="kpi-sub">50 EUR blended cost per high-impact error</span>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table tco-table" aria-label="Year-1 cost comparison across three pricing models">
+            <thead>
+              <tr>
+                <th scope="col">Pricing model (illustrative terms)</th>
+                <th scope="col" class="num">Platform / usage / upkeep</th>
+                <th scope="col" class="num">Annual error cost</th>
+                <th scope="col" class="num">Year-1 total cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  Flat-Rate Platform
+                  <span class="model-sub">250 EUR/mo base (3,000 EUR/yr) + 3,600 EUR/yr setup &amp; KB upkeep allowance</span>
+                </th>
+                <td class="num">
+                  <span id="flat-platform" class="strong">6,600 EUR</span>
+                  <span id="flat-detail" class="model-sub">3,000 EUR base + 3,600 EUR upkeep</span>
+                </td>
+                <td class="num" id="flat-error">17,550 EUR</td>
+                <td class="num strong" id="flat-total">24,150 EUR</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Per-Resolution Vendor
+                  <span class="model-sub">150 EUR/mo base seats + 0.99 EUR/resolution + 3,600 EUR/yr KB upkeep allowance</span>
+                </th>
+                <td class="num">
+                  <span id="perres-platform" class="strong">28,566 EUR</span>
+                  <span id="perres-detail" class="model-sub">1,800 EUR seats + 23,166 EUR usage + 3,600 EUR upkeep</span>
+                </td>
+                <td class="num" id="perres-error">17,550 EUR</td>
+                <td class="num strong" id="perres-total">46,116 EUR</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Hybrid Credit-Based Model
+                  <span class="model-sub">400 EUR/mo base (incl. 1,000 resolutions/mo) + 0.45 EUR overage + 3,600 EUR/yr KB upkeep</span>
+                </th>
+                <td class="num">
+                  <span id="hybrid-platform" class="strong">13,530 EUR</span>
+                  <span id="hybrid-detail" class="model-sub">4,800 EUR base + 5,130 EUR overage + 3,600 EUR upkeep</span>
+                </td>
+                <td class="num" id="hybrid-error">17,550 EUR</td>
+                <td class="num strong" id="hybrid-total">31,080 EUR</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formula-box doc-narrow">
+          <p class="formula-box-title">How the math works</p>
+          <ul class="formula-lines">
+            <li>monthly_resolved = monthly_conversations * (resolution_rate_pct / 100)</li>
+            <li>annual_resolved = monthly_resolved * 12</li>
+            <li>annual_error_cost = annual_resolved * (high_impact_error_rate_pct / 100) * blended_cost_per_error</li>
+            <li>flat_rate_platform = (250 * 12) + 3,600</li>
+            <li>per_resolution_platform = (150 * 12) + (annual_resolved * 0.99) + 3,600</li>
+            <li>hybrid_platform = (400 * 12) + (max(0, monthly_resolved - 1,000) * 12 * 0.45) + 3,600</li>
+            <li>year_1_total_cost = annual_platform_cost + annual_error_cost</li>
+          </ul>
+          <p class="formula-note">
+            Flat-rate tier assumption: The 250 EUR/mo flat-rate tier assumes monthly volume stays within the vendor's contracted tier cap. Check overage fees and tier-upgrade triggers before signing.
+          </p>
+          <p class="formula-note">
+            This table uses the same error rate for all three pricing models so you can see pricing structure clearly. In real life, a vendor with fewer wrong answers often beats a cheaper license. Swap the 3,600 EUR upkeep allowance for your team's real hourly cost.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="doc-section" aria-labelledby="section-sla">
+        <div class="doc-section-header doc-narrow">
+          <h2 id="section-sla">SLA and service-credit terms</h2>
+          <p>
+            Uptime guarantees do not cover wrong answers or broken handoffs. These six KPIs give you something concrete to audit every month and tie to invoice credits.
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table sla-table" aria-label="Contractual SLA and service-credit table">
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">What it measures</th>
+                <th scope="col">Target</th>
+                <th scope="col">Breach line</th>
+                <th scope="col">Fix / credit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Grounded Citation Accuracy</th>
+                <td>Share of sampled AI replies where every factual claim is backed by the cited, approved source doc.</td>
+                <td class="num">&gt;= 98%</td>
+                <td class="num">&lt; 95% in monthly sample</td>
+                <td>5% monthly credit; root-cause note within 5 business days and prompt/source fix.</td>
+              </tr>
+              <tr>
+                <th scope="row">Unsupported Claim / Hallucination Ceiling</th>
+                <td>Share of audited replies with made-up policies, pricing, refund promises, or unverified steps.</td>
+                <td class="num">&lt;= 1.0%</td>
+                <td class="num">&gt; 2.0% over 30 rolling days</td>
+                <td>10% monthly credit; route that topic straight to humans until fixed. Repeat breaches allow exit.</td>
+              </tr>
+              <tr>
+                <th scope="row">Handoff Context Completeness</th>
+                <td>Share of escalated chats arriving in your helpdesk with the full transcript, short summary, and handoff reason.</td>
+                <td class="num">&gt;= 99%</td>
+                <td class="num">&lt; 96% in a month</td>
+                <td>3% monthly credit; treat broken webhook/handoff sync as a P2 fix within 48 hours.</td>
+              </tr>
+              <tr>
+                <th scope="row">Response Latency (P95)</th>
+                <td>95th percentile wait from the customer hitting send to the full reply or handoff notice.</td>
+                <td class="num">&lt;= 3.5 s</td>
+                <td class="num">&gt; 6.0 s for 15 min straight</td>
+                <td>2% credit if this happens twice or more in a month, plus a capacity check before peak periods.</td>
+              </tr>
+              <tr>
+                <th scope="row">False Refusal Rate</th>
+                <td>Share of valid questions clearly answered in your approved docs that the AI still refuses or escalates.</td>
+                <td class="num">&lt;= 8%</td>
+                <td class="num">&gt; 15% in monthly audit</td>
+                <td>Joint retrieval and doc-structure cleanup within 10 business days (no credit if your own policy changed silently).</td>
+              </tr>
+              <tr>
+                <th scope="row">Knowledge Base Sync Freshness</th>
+                <td>Time from publishing or deleting a policy doc until the AI uses the updated version live.</td>
+                <td class="num">&lt;= 15 min</td>
+                <td class="num">&gt; 4 hours after publish</td>
+                <td>5% monthly credit if stale text misleads customers, plus a manual cache-clear option.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note doc-narrow">
+          Example targets only. Agree on monthly credit caps (often 15-25% of the monthly platform fee), sample size, and who judges disputes before going live.
+        </p>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="doc-section doc-narrow" aria-labelledby="section-questions">
+        <div class="doc-section-header">
+          <h2 id="section-questions">5 things to ask every AI vendor before signing</h2>
+          <p>
+            Skip the polished slide deck. Ask to see these five things live. If a vendor dodges any of them, treat that as a warning sign.
+          </p>
+        </div>
+
+        <ol class="question-list">
+          <li>
+            <h3>Run a live test on your own messy docs</h3>
+            <p>Hand them 15-20 real questions covering billing edge cases, overlapping plan rules, old articles, and topics you have not documented yet.</p>
+            <p class="question-pass"><strong>Good answer:</strong> Correct citations where docs exist, no invented exceptions, and a clean handoff where docs are missing.</p>
+          </li>
+
+          <li>
+            <h3>Show what the human agent actually sees after escalation</h3>
+            <p>Trigger a refund request or an unclear question during the demo and open the resulting ticket in the helpdesk.</p>
+            <p class="question-pass"><strong>Good answer:</strong> Full transcript, clear reason it escalated, and links checked so the customer never has to repeat themselves.</p>
+          </li>
+
+          <li>
+            <h3>Show the real permission limits</h3>
+            <p>Ask which API scopes and read/write permissions the system holds, and what stops it from issuing refunds, editing accounts, or reading internal notes.</p>
+            <p class="question-pass"><strong>Good answer:</strong> Hard permission limits in code, not just a sentence in the system prompt telling it not to.</p>
+          </li>
+
+          <li>
+            <h3>Price a 2.5x volume spike month</h3>
+            <p>Ask them to build a sample invoice for a bad month (outage or seasonal rush) and explain in plain words what counts as a billable "resolution".</p>
+            <p class="question-pass"><strong>Good answer:</strong> Written rule excluding dropped chats and repeat retries, plus overage caps or spend alerts.</p>
+          </li>
+
+          <li>
+            <h3>Confirm retention limits and zero training</h3>
+            <p>Ask for the DPA, sub-processor list, hosting region, log retention window, and how fast your data is wiped if you leave.</p>
+            <p class="question-pass"><strong>Good answer:</strong> Written promise that your chats and docs never train outside models, with clear deletion deadlines.</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">ZilOps Labs</p>
+          <p class="footer-note">
+            Independent software lab building zero-egress Atlassian Forge apps and pragmatic B2B operational tools.
+          </p>
+        </div>
+        <div>
+          <ul class="contact-list" aria-label="Contact addresses">
+            <li class="contact-item">
+              <span class="contact-role">Support</span>
+              <a href="mailto:support@zilopslabs.com">support@zilopslabs.com</a>
+            </li>
+            <li class="contact-item">
+              <span class="contact-role">Security</span>
+              <a href="mailto:security@zilopslabs.com">security@zilopslabs.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ZilOps Labs. All rights reserved.</span>
+        <span>Hosted as a static site with zero tracking cookies or third-party scripts.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/playbooks/ai-vendor-scorecard/tco.js" defer></script>
+</body>
+</html>

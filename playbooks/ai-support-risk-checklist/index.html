@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Support Escalation &amp; Risk Checklist - ZilOps Labs</title>
+  <meta name="description" content="Practical checklist covering what an AI support assistant can answer on its own, mandatory human handoffs, confidence routing, and oversight checks.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230052CC'/%3E%3Cpath d='M9 10h14l-9.5 12H23' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/playbooks/playbooks.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="ZilOps Labs home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0052CC"></rect>
+          <path d="M9 10h14l-9.5 12H23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>ZilOps Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/#products">Products</a>
+        <a href="/playbooks/" aria-current="page">Playbooks</a>
+        <a href="/#upcoming">Upcoming</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pb-main">
+    <div class="doc-shell">
+      <div class="doc-top-bar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">ZilOps Labs</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="/playbooks/">Playbooks</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="breadcrumb-current">AI Support Escalation &amp; Risk Checklist</span>
+        </nav>
+        <button type="button" class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+
+      <header class="doc-header doc-narrow">
+        <h1>AI Support Escalation &amp; Risk Checklist</h1>
+        <p class="doc-lead">
+          Clear rules on what a retrieval-based support assistant can answer on its own, when it has to hand off to a human, and what to check before turning it on for customers.
+        </p>
+        <p class="plain-note">
+          Independent operational checklist, not legal advice.
+        </p>
+      </header>
+
+      <!-- Section 1 -->
+      <section class="doc-section" aria-labelledby="section-boundaries">
+        <div class="doc-section-header doc-narrow">
+          <h2 id="section-boundaries">What the AI can answer vs. what must go to a human</h2>
+          <p>
+            Keep automation on questions backed by clear written policy. Keep money, account access, and judgment calls with your team.
+          </p>
+        </div>
+
+        <div class="boundary-grid">
+          <div class="boundary-card is-allow">
+            <h3>Can answer on its own</h3>
+            <ul class="boundary-list">
+              <li><strong>Written policy FAQs:</strong> Standard terms, what each plan includes, feature availability, and cancellation notice periods, always with a link to the source page.</li>
+              <li><strong>Setup and how-to steps:</strong> Onboarding instructions, configuration checklists, and standard troubleshooting taken straight from current docs.</li>
+              <li><strong>Where to check status:</strong> Pointing customers to an existing status page, request form, or published support hours.</li>
+              <li><strong>Basic intake:</strong> Collecting order numbers, affected product area, or screenshots before passing a tricky ticket to a specialist.</li>
+            </ul>
+          </div>
+
+          <div class="boundary-card is-handoff">
+            <h3>Must hand off to a human</h3>
+            <ul class="boundary-list">
+              <li><strong>Refunds and credits:</strong> Approving, promising, or making exceptions for refunds, credits, fee waivers, or early cancellations.</li>
+              <li><strong>Billing disputes:</strong> Contested invoices, double charges, VAT/tax fixes, or chargeback threats.</li>
+              <li><strong>Account changes:</strong> Ownership transfers, permission changes, data deletion requests, SSO resets, or lockouts.</li>
+              <li><strong>Legal and privacy requests:</strong> GDPR/DSAR notices, DPA changes, formal complaints, or liability questions.</li>
+              <li><strong>Angry or stuck customers:</strong> Repeated failed attempts, explicit requests for a person, or clear frustration.</li>
+              <li><strong>Missing or conflicting docs:</strong> Any topic without a clear, current approved source to cite.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="doc-section" aria-labelledby="section-routing">
+        <div class="doc-section-header doc-narrow">
+          <h2 id="section-routing">How confidence routing works</h2>
+        </div>
+
+        <p class="callout-quote doc-narrow">
+          Score confidence before sending a reply, not in a weekly report after the damage is done.
+        </p>
+
+        <div class="tier-flow">
+          <div class="tier-card tier-1">
+            <h3>Tier 1: Direct answer</h3>
+            <p class="tier-signal">
+              The question matches current approved docs cleanly, with no red-line triggers and every claim backed by the retrieved text.
+            </p>
+            <p class="tier-action">
+              <strong>What happens:</strong> Send a short reply with the source link and a clear AI label. Log the sources used and confidence score for weekly QA sampling.
+            </p>
+          </div>
+
+          <div class="tier-card tier-2">
+            <h3>Tier 2: Cautious answer</h3>
+            <p class="tier-signal">
+              Docs only partly cover the question, two pages overlap, or the customer asks something that needs a bit of interpretation.
+            </p>
+            <p class="tier-action">
+              <strong>What happens:</strong> Share only what the docs clearly confirm, flag what is not confirmed, show a one-click button to reach a human, and tag the gap for KB cleanup.
+            </p>
+          </div>
+
+          <div class="tier-card tier-3">
+            <h3>Tier 3: Human handoff</h3>
+            <p class="tier-signal">
+              Weak match, conflicting sources, customer asks for a person, or the topic hits a red line (refunds, billing, account changes, legal).
+            </p>
+            <p class="tier-action">
+              <strong>What happens:</strong> Do not guess. Transfer straight to the human queue with the full transcript, the reason it escalated, and an agreed response SLA.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="doc-section" aria-labelledby="section-controls">
+        <div class="doc-section-header doc-narrow">
+          <h2 id="section-controls">Checks before launch and after model updates</h2>
+          <p>
+            Most bad AI replies come from messy documentation or unreviewed changes, not from the base model itself. Check these four areas before go-live and before every update.
+          </p>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-card">
+            <h3>1. Knowledge base structure</h3>
+            <p>Write docs so search does not mix two separate rules together.</p>
+            <ul>
+              <li>Keep one topic per section (never combine two plans or refund policies in one paragraph).</li>
+              <li>Add simple source details: owner, effective date, and review date.</li>
+              <li>Remove outdated pages from the active index before publishing replacements.</li>
+            </ul>
+          </div>
+
+          <div class="control-card">
+            <h3>2. Human review before go-live</h3>
+            <p>Do one documented check of the knowledge base before letting real customers talk to the bot.</p>
+            <ul>
+              <li>Look for contradictions, missing limits, and expired wording in the imported text.</li>
+              <li>Approve the handoff message, AI label, and destination queue.</li>
+              <li>Write down who has authority to pause the AI if something goes wrong.</li>
+            </ul>
+          </div>
+
+          <div class="control-card">
+            <h3>3. Regression checks before updates</h3>
+            <p>Treat prompt edits, chunking changes, and model swaps like normal software releases.</p>
+            <ul>
+              <li>Keep a fixed test list of common questions, edge cases, and red-line handoff traps.</li>
+              <li>Check citation accuracy, wrong answers, and unnecessary refusals before shipping.</li>
+              <li>Block the update if any red-line question fails to escalate to a human.</li>
+            </ul>
+          </div>
+
+          <div class="control-card">
+            <h3>4. Data retention and zero-training rules</h3>
+            <p>Keep personal data exposure small and predictable.</p>
+            <ul>
+              <li>Set GDPR-friendly retention limits and delete old chat logs on schedule.</li>
+              <li>Confirm in writing that your customer chats and docs never train outside models.</li>
+              <li>Prefer read-only, zero-egress setups when a tool does not need to store customer data externally.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="doc-section" aria-labelledby="section-oversight">
+        <div class="doc-section-header doc-narrow">
+          <h2 id="section-oversight">Oversight checklist (aligned with EU AI Act deployer principles)</h2>
+          <p>
+            Operational checklist, not legal counsel. Five practical checks so transparency and human accountability actually work day to day.
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table oversight-table" aria-label="EU AI Act aligned operational oversight checklist">
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">Goal</th>
+                <th scope="col">What to put in place</th>
+                <th scope="col">How often to review</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">User transparency</th>
+                <td>Customers know they are chatting with an AI before sharing details.</td>
+                <td>A fixed AI label in the chat header and greeting, plus a clear notice when a human takes over.</td>
+                <td>At launch &amp; on UI changes</td>
+              </tr>
+              <tr>
+                <th scope="row">Named owner</th>
+                <td>One real person owns quality, escalation rules, and the pause button.</td>
+                <td>A short sign-off note naming primary and backup owners who can change thresholds or shut off replies.</td>
+                <td>Quarterly &amp; on team changes</td>
+              </tr>
+              <tr>
+                <th scope="row">Interaction logging</th>
+                <td>You can trace why the AI gave a specific answer during a dispute.</td>
+                <td>Logs showing timestamp, prompt/model version, source pages used, confidence tier, and handoff flag (within retention limits).</td>
+                <td>Weekly QA sample &amp; monthly check</td>
+              </tr>
+              <tr>
+                <th scope="row">Wrong-answer incident process</th>
+                <td>Fast cleanup when a wrong reply reaches a customer.</td>
+                <td>Simple playbook: who contacts the customer, how to mute the topic temporarily, and how fast the KB gets fixed.</td>
+                <td>After any incident &amp; twice a year</td>
+              </tr>
+              <tr>
+                <th scope="row">Kill-switch and human fallback</th>
+                <td>Support keeps running with zero dead ends if the AI breaks.</td>
+                <td>One-step switch that sends all chats straight to your normal ticket queue or email form, tested by team leads.</td>
+                <td>Quarterly live test</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note doc-narrow">
+          Check exact legal duties for your company and region (including EU AI Act role and Article 50 transparency rules) with qualified counsel.
+        </p>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="doc-section" aria-labelledby="section-references">
+        <div class="doc-section-header doc-narrow">
+          <h2 id="section-references">Where these rules come from</h2>
+          <p>
+            Two projects showing these ideas in working code.
+          </p>
+        </div>
+
+        <div class="ref-grid">
+          <div class="ref-card">
+            <div>
+              <h3>TrustQueue</h3>
+              <p>
+                My side-project AI support tool built around answers backed by approved docs, inline source links, a one-time pre-launch knowledge base review, a fixed AI label, and confidence-based human handoff.
+              </p>
+            </div>
+            <div class="ref-links">
+              <a href="https://www.trustqueue.com" target="_blank" rel="noopener noreferrer">trustqueue.com -&gt;</a>
+            </div>
+          </div>
+
+          <div class="ref-card">
+            <div>
+              <h3>Audit Comment Exporter</h3>
+              <p>
+                A zero-egress Atlassian Forge app example: read-only scope (<code>read:jira-work</code>), no external servers, and no stored customer data, built inside the host cloud boundary.
+              </p>
+            </div>
+            <div class="ref-links">
+              <a href="/#products">Product overview -&gt;</a>
+              <a href="https://stergios-ziliaskopoulos.github.io/zilops-docs/security.html" target="_blank" rel="noopener noreferrer">Security &amp; architecture -&gt;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">ZilOps Labs</p>
+          <p class="footer-note">
+            Independent software lab building zero-egress Atlassian Forge apps and pragmatic B2B operational tools.
+          </p>
+        </div>
+        <div>
+          <ul class="contact-list" aria-label="Contact addresses">
+            <li class="contact-item">
+              <span class="contact-role">Support</span>
+              <a href="mailto:support@zilopslabs.com">support@zilopslabs.com</a>
+            </li>
+            <li class="contact-item">
+              <span class="contact-role">Security</span>
+              <a href="mailto:security@zilopslabs.com">security@zilopslabs.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ZilOps Labs. All rights reserved.</span>
+        <span>Hosted as a static site with zero tracking cookies or third-party scripts.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
